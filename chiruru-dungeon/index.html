@@ -890,15 +890,15 @@
   var ending = null;         // {phase, start, chestOpen, chestSound, nextBoom, endShown}
   var chiruruPose = null;    // タイトル／エンディングで手をかざすポーズ（"cast"）
 
-  // ゲーム中のチルルのビジュアル：白フリルドレス＋茶色ハーネス＋最初の大きなピンクリボン
+  // ゲーム中のチルルのビジュアル：白フリルスカート＋茶色ハーネス＋茶色リボン
   var CHIRURU = {
     dress: ["#ffffff", "#f4eee1", "#d3c6a8"], dressLine: "rgba(140,120,90,0.55)",
     sleeve: ["#ffffff", "#ddd2ba"], trim: "rgba(255,255,255,0.95)",
     apron: false, belt: "#6a4a2a", buckle: "#d8a83a", harness: true,
-    ribbon: ["#ffc2da", "#f27aa5", "#f78fb8", "#ffe9f2"], ribbonLine: "rgba(190,80,120,0.55)",
+    ribbon: ["#b07d4f", "#6a4a2a", "#7d5636", "#e3c298"], ribbonLine: "rgba(90,60,30,0.6)",
     ribbonScale: 1.08, ribbonTail: false, chest: null, chestScale: 1,
     collar: "#ffffff", shoe: ["#4a4a55", "#17171f"], shoeAccent: "#2c2c36", sole: "#0e0e14",
-    maryJane: true, sock: "#ffd7e6",
+    maryJane: true, sock: "#fbf7ee",
     eye: ["#63d8f8", "#2a9be0", "#37e0c8"],
     hair: ["#ffffff", "#eef2fd", "#c9d4f2", "#9db0dc"],
     frill: 2, frillColor: "rgba(185,200,232,0.9)", cape: null, scarf: null, stars: false, ornament: null
@@ -6727,31 +6727,35 @@
     hairG.addColorStop(0.8, cfg.hair[2]);
     hairG.addColorStop(1, cfg.hair[3]);
 
-    // ツインテール（体の後ろ）
+    // ツインテール（体の後ろ）。付け根から一度上にちょっと跳ね上がってから垂れ下がる
     function tail(sign, sw) {
-      var rootX = x + sign * 6.2, rootY = y + 3;
+      var rootX = x + sign * 6.2, rootY = y + 2.4;
       var tipX = x + sign * 10.1 + sw, tipY = feet - 1.7;
       ctx.beginPath();
       ctx.moveTo(rootX - sign * 1.7, rootY);
-      ctx.bezierCurveTo(x + sign * 11.3, y + 6.5, x + sign * 11.7 + sw, feet - 9, tipX, tipY);
-      ctx.bezierCurveTo(x + sign * 7.1 + sw * 0.6, feet - 8.5, x + sign * 6.3, y + 9, rootX + sign * 2, rootY + 1.3);
+      // 跳ね上がり：外へ膨らみながらリボンより上まで持ち上がる
+      ctx.bezierCurveTo(x + sign * 8.2, y - 4.4, x + sign * 12.6, y - 2.6, x + sign * 12.3 + sw * 0.4, y + 4.2);
+      // そこから長く垂れ下がる
+      ctx.bezierCurveTo(x + sign * 11.8 + sw, feet - 9, x + sign * 11.2 + sw, feet - 5, tipX, tipY);
+      // 内側の縁（跳ね上がりの下側にも膨らみを残す）
+      ctx.bezierCurveTo(x + sign * 7.1 + sw * 0.6, feet - 8.5, x + sign * 6.6, y + 7.5, rootX + sign * 2, rootY + 1.6);
       ctx.closePath();
       ctx.fillStyle = hairG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.8; ctx.stroke();
-      // 毛束の線
+      // 毛束の線（跳ね上がりの頂点あたりから毛先へ）
       ctx.strokeStyle = "rgba(120,140,200,0.5)"; ctx.lineWidth = 0.7;
       for (var i = 0; i < 3; i++) {
-        var off = sign * (7.9 + i * 1.35);
+        var off = sign * (8.4 + i * 1.25);
         ctx.beginPath();
-        ctx.moveTo(x + off, y + 5 + i);
+        ctx.moveTo(x + off, y - 1.9 + i * 1.2);
         ctx.quadraticCurveTo(x + off + sign * 2 + sw * 0.7, feet - 10, tipX - sign * (0.6 + i * 0.7), tipY + 1.4);
         ctx.stroke();
       }
-      // 艶
+      // 艶（跳ね上がりの山に沿わせる）
       ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(x + sign * 9.1, y + 5.8);
-      ctx.quadraticCurveTo(x + sign * 10.5 + sw * 0.6, feet - 10, tipX - sign * 1.2, tipY + 2.8);
+      ctx.moveTo(x + sign * 8.8, y - 2.7);
+      ctx.quadraticCurveTo(x + sign * 11.7 + sw * 0.5, y + 2.6, x + sign * 10.6 + sw * 0.6, feet - 9);
       ctx.stroke();
     }
     if (side) {
@@ -6790,11 +6794,11 @@
       ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(ankleX, ankleY); ctx.stroke();
       ctx.strokeStyle = "#ffc79f"; ctx.lineWidth = 2.8; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(ankleX, ankleY); ctx.stroke();
-      // 靴下（リボンとお揃いのピンクのライン入り）
+      // 靴下（白に茶色リボンとお揃いのライン入り）
       var sockX = ankleX + (hipX - ankleX) * 0.18;
       ctx.strokeStyle = cfg.sock; ctx.lineWidth = 2.9;
       ctx.beginPath(); ctx.moveTo(sockX, ankleY - 1.05); ctx.lineTo(ankleX, ankleY - 0.2); ctx.stroke();
-      ctx.strokeStyle = "#f78fb8"; ctx.lineWidth = 0.7;
+      ctx.strokeStyle = "#8a623c"; ctx.lineWidth = 0.7;
       ctx.beginPath(); ctx.moveTo(sockX - 1.3, ankleY - 0.95); ctx.lineTo(sockX + 1.3, ankleY - 0.95); ctx.stroke();
       // 靴（案によってブーツ／ストラップシューズ）。細めにして両足がくっついて見える幅に
       var shoeCx = ankleX + toeDir * 0.2;
@@ -6821,38 +6825,54 @@
       leg(x + 2.1, x + 1.65 - (step < 0 ? 0.3 : 0), step < 0 ? 0.75 : 0, -1);
     }
 
-    // ドレス
-    var dressG = ctx.createLinearGradient(0, y + 9.5, 0, feet - 3.6);
+    // 上身＋フリルスカート。後ろ向きは裾を長くしてスカートの姿に、
+    // 正面は裾を上げて足が半分くらい見える丈に、横向きは前が短く後ろが長い
+    var dressG = ctx.createLinearGradient(0, y + 9.5, 0, feet - 3);
     dressG.addColorStop(0, cfg.dress[0]);
     dressG.addColorStop(0.55, cfg.dress[1]);
     dressG.addColorStop(1, cfg.dress[2]);
-    var hemY = feet - 7 + (player.moving ? Math.abs(sway) * 0.35 : 0);
+    var hemLift = player.moving ? Math.abs(sway) * 0.25 : 0;
+    var hemY = (dir === "up" ? feet - 3.3 : side ? feet - 4.9 : feet - 5.5) + hemLift;
+    var hemW = dir === "up" ? 8.3 : side ? 6.7 : 7.9; // 裾の半分の幅（ふんわり広がる）
     ctx.beginPath();
     if (side) {
+      var hemF = hemY - 0.8, hemB = hemY + 0.8; // 前の裾は短く、後ろの裾は長く
       ctx.moveTo(x - 3.4, y + 10);
       ctx.quadraticCurveTo(x + 3.6, y + 9.6, x + 4.2, y + 12.4);
-      ctx.quadraticCurveTo(x + 6.6, hemY - 1, x + 6.2, hemY);
-      ctx.quadraticCurveTo(x + 3, hemY + 1.1, x, hemY);
-      ctx.quadraticCurveTo(x - 3, hemY + 1.1, x - 5.8, hemY);
-      ctx.quadraticCurveTo(x - 5.4, y + 12.4, x - 3.4, y + 10);
+      ctx.quadraticCurveTo(x + 6.4, hemF - 1.2, x + hemW, hemF);
+      ctx.quadraticCurveTo(x + 3.4, hemF + 1.2, x, hemY + 0.15);
+      ctx.quadraticCurveTo(x - 3.4, hemB + 0.6, x - hemW + 0.4, hemB);
+      ctx.quadraticCurveTo(x - 5.6, y + 12.4, x - 3.4, y + 10);
     } else {
       ctx.moveTo(x - 4.4, y + 10);
       ctx.quadraticCurveTo(x, y + 9.2, x + 4.4, y + 10);
-      ctx.quadraticCurveTo(x + 5.4, y + 12.4, x + 7.5, hemY);
+      ctx.quadraticCurveTo(x + 5.6, y + 12.6, x + hemW, hemY);
       // フリルの裾
+      var scallop = hemW * 2 / 4;
       for (var fi = 0; fi < 4; fi++) {
-        var fx0 = x + 7.5 - fi * 3.75;
-        ctx.quadraticCurveTo(fx0 - 1.85, hemY + 1.05, fx0 - 3.75, hemY);
+        var fx0 = x + hemW - fi * scallop;
+        ctx.quadraticCurveTo(fx0 - scallop / 2, hemY + 1.1, fx0 - scallop, hemY);
       }
-      ctx.quadraticCurveTo(x - 5.2, y + 12.6, x - 4.4, y + 10);
+      ctx.quadraticCurveTo(x - 5.6, y + 12.6, x - 4.4, y + 10);
     }
     ctx.closePath();
     ctx.fillStyle = dressG; ctx.fill();
     ctx.strokeStyle = cfg.dressLine; ctx.lineWidth = 0.8; ctx.stroke();
+    // スカートのプリーツ（ベルトの下から裾へ広がる縦のひだ）
+    ctx.strokeStyle = "rgba(150,130,100,0.45)"; ctx.lineWidth = 0.6; ctx.lineCap = "round";
+    var pleats = side ? [-3.4, -1.2, 1.2, 3.4] : [-4.6, -2.3, 0, 2.3, 4.6];
+    pleats.forEach(function (po) {
+      var pTop = x + po * 0.72, pBot = x + po * 1.55;
+      var pHem = side ? hemY + (po < 0 ? 0.65 : -0.65) : hemY;
+      ctx.beginPath();
+      ctx.moveTo(pTop, y + 12.3);
+      ctx.quadraticCurveTo(x + po * 1.25, (y + 12.3 + pHem) / 2, pBot, pHem - 0.25);
+      ctx.stroke();
+    });
     // スカートのフリル段（白フリル案など）
     for (var fri = 0; fri < cfg.frill; fri++) {
-      var frY = hemY - 1.2 + fri * 0.85;
-      var frW = side ? 5.3 + fri * 0.5 : 5.7 + fri * 0.85;
+      var frY = hemY - 2.1 + fri * 1.05;
+      var frW = side ? 5.5 + fri * 0.55 : 6 + fri * 0.95;
       ctx.strokeStyle = cfg.frillColor; ctx.lineWidth = 1.05; ctx.lineCap = "round";
       ctx.beginPath();
       var frSteps = 4;
@@ -6870,11 +6890,16 @@
       sparkle(x + 2.8, y + 16, 1.2, "#fff3cf", 0.9);
       sparkle(x + 0.4, y + 12.4, 1.1, "#ffe9a8", 0.85);
     }
-    // 裾の縁取り
+    // 裾の縁取り（横向きは前短く後ろ長くの傾きに沿わせる）
     ctx.strokeStyle = cfg.trim; ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(x - 7, hemY - 0.35);
-    ctx.quadraticCurveTo(x, hemY + 1, x + 7, hemY - 0.35);
+    if (side) {
+      ctx.moveTo(x - hemW + 0.7, hemY + 0.45);
+      ctx.quadraticCurveTo(x, hemY + 1.05, x + hemW - 0.3, hemY - 1.05);
+    } else {
+      ctx.moveTo(x - hemW + 0.5, hemY - 0.35);
+      ctx.quadraticCurveTo(x, hemY + 1, x + hemW - 0.5, hemY - 0.35);
+    }
     ctx.stroke();
     if (cfg.apron && dir === "down") {
       // 白いエプロン
@@ -7163,9 +7188,9 @@
       ell(rx0 - 0.3, y + 11.55, 0.38, 0.38, cfg.chest[3]);
     }
 
-    // ツインテールのリボン（案によって大きさ・色・飾りが変わる）
+    // ツインテールの茶色リボン（跳ね上がりの付け根に結ぶ）
     function tailRibbon(sign) {
-      var bx = x + sign * 6.9, by = y + 2.5;
+      var bx = x + sign * 7, by = y + 2;
       var rs = cfg.ribbonScale || 1;
       ctx.save();
       ctx.translate(bx, by);
@@ -7181,7 +7206,7 @@
         ctx.strokeStyle = cfg.ribbonLine; ctx.lineWidth = 0.6;
         ctx.beginPath(); ctx.ellipse(0, 0, 2.5, 1.6, 0, 0, Math.PI * 2); ctx.stroke();
         // リボンの折り目
-        ctx.strokeStyle = "rgba(210,95,140,0.5)"; ctx.lineWidth = 0.55;
+        ctx.strokeStyle = "rgba(90,60,30,0.5)"; ctx.lineWidth = 0.55;
         ctx.beginPath();
         ctx.moveTo(-s2 * 2.1, 0.5);
         ctx.quadraticCurveTo(0, -0.35, s2 * 1.7, -0.55);
