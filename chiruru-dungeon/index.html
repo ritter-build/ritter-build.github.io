@@ -6719,7 +6719,8 @@
     ctx.translate(-x, 0);
 
     var sway = (player.moving ? (player.frame ? 1.1 : -1.1) : Math.sin(t / 700) * 0.7);
-    var step = player.moving ? (player.frame ? 2 : -2) : 0;
+    // 女の子らしく足を閉じた小股歩き（歩幅は小さく、足同士を寄せる）
+    var step = player.moving ? (player.frame ? 1.15 : -1.15) : 0;
     var hairG = ctx.createLinearGradient(0, y - 2, 0, feet);
     hairG.addColorStop(0, cfg.hair[0]);
     hairG.addColorStop(0.45, cfg.hair[1]);
@@ -6782,38 +6783,42 @@
       ctx.strokeStyle = "rgba(60,38,16,0.65)"; ctx.lineWidth = 0.8; ctx.stroke();
     }
 
-    // 脚とブーツ
-    function leg(lx, liftUp) {
+    // 脚と靴（足を閉じて、つま先は少し内向きに。toeDir はつま先の向き）
+    function leg(hipX, ankleX, liftUp, toeDir) {
       var hipY = feet - 6.6, ankleY = feet - 1.7 - liftUp;
-      ctx.strokeStyle = "rgba(35,38,74,0.4)"; ctx.lineWidth = 3.8; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(lx, hipY); ctx.lineTo(lx, ankleY); ctx.stroke();
-      ctx.strokeStyle = "#ffc79f"; ctx.lineWidth = 3; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.moveTo(lx, hipY); ctx.lineTo(lx, ankleY); ctx.stroke();
+      ctx.strokeStyle = "rgba(35,38,74,0.4)"; ctx.lineWidth = 3.6; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(ankleX, ankleY); ctx.stroke();
+      ctx.strokeStyle = "#ffc79f"; ctx.lineWidth = 2.8; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(hipX, hipY); ctx.lineTo(ankleX, ankleY); ctx.stroke();
       // 靴下（リボンとお揃いのピンクのライン入り）
-      ctx.strokeStyle = cfg.sock; ctx.lineWidth = 3.1;
-      ctx.beginPath(); ctx.moveTo(lx, ankleY - 1.05); ctx.lineTo(lx, ankleY - 0.2); ctx.stroke();
+      var sockX = ankleX + (hipX - ankleX) * 0.18;
+      ctx.strokeStyle = cfg.sock; ctx.lineWidth = 2.9;
+      ctx.beginPath(); ctx.moveTo(sockX, ankleY - 1.05); ctx.lineTo(ankleX, ankleY - 0.2); ctx.stroke();
       ctx.strokeStyle = "#f78fb8"; ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.moveTo(lx - 1.4, ankleY - 0.95); ctx.lineTo(lx + 1.4, ankleY - 0.95); ctx.stroke();
-      // 靴（案によってブーツ／ストラップシューズ）
+      ctx.beginPath(); ctx.moveTo(sockX - 1.3, ankleY - 0.95); ctx.lineTo(sockX + 1.3, ankleY - 0.95); ctx.stroke();
+      // 靴（案によってブーツ／ストラップシューズ）。細めにして両足がくっついて見える幅に
+      var shoeCx = ankleX + toeDir * 0.2;
       var bootG = ctx.createLinearGradient(0, ankleY - 1, 0, feet + 0.6);
       bootG.addColorStop(0, cfg.shoe[0]); bootG.addColorStop(1, cfg.shoe[1]);
-      rr(lx - 2, ankleY - 0.7, 4.4, 2 - liftUp * 0.4, 1);
+      rr(shoeCx - 1.5, ankleY - 0.7, 3, 2 - liftUp * 0.4, 1);
       ctx.fillStyle = bootG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.6; ctx.stroke();
-      ell(lx + 2.1, ankleY + 0.55, 1.15, 0.95, cfg.shoeAccent);
+      ell(shoeCx + toeDir * 1.35, ankleY + 0.55, 0.85, 0.85, cfg.shoeAccent);
       if (cfg.maryJane) {
         ctx.strokeStyle = cfg.shoeAccent; ctx.lineWidth = 0.9;
-        ctx.beginPath(); ctx.moveTo(lx - 1.9, ankleY - 0.75); ctx.lineTo(lx + 2.2, ankleY - 0.75); ctx.stroke();
-        ell(lx + 0.2, ankleY - 0.7, 0.45, 0.45, "#f0d488");
+        ctx.beginPath(); ctx.moveTo(shoeCx - 1.4, ankleY - 0.75); ctx.lineTo(shoeCx + 1.4, ankleY - 0.75); ctx.stroke();
+        ell(shoeCx, ankleY - 0.7, 0.45, 0.45, "#f0d488");
       }
-      rect(lx - 2, feet - 0.4 - liftUp, 4.6, 0.8, cfg.sole);
+      rect(shoeCx - 1.55, feet - 0.4 - liftUp, 3.1, 0.8, cfg.sole);
     }
     if (side) {
-      leg(x - 1 + step, step > 0 ? 0.8 : 0);
-      leg(x - 1 - step, step < 0 ? 0.8 : 0);
+      // 横向きも小股で、足首同士が離れすぎないように
+      leg(x - 1.1, x - 0.7 + step, step > 0 ? 0.65 : 0, 1);
+      leg(x - 0.3, x - 0.7 - step, step < 0 ? 0.65 : 0, 1);
     } else {
-      leg(x - 3.2, step > 0 ? 0.9 : 0);
-      leg(x + 3.2, step < 0 ? 0.9 : 0);
+      // 正面・後ろ向きは両足を寄せ、上げた足は少し中心へ引き寄せる
+      leg(x - 2.1, x - 1.65 + (step > 0 ? 0.3 : 0), step > 0 ? 0.75 : 0, 1);
+      leg(x + 2.1, x + 1.65 - (step < 0 ? 0.3 : 0), step < 0 ? 0.75 : 0, -1);
     }
 
     // ドレス
@@ -7012,27 +7017,16 @@
       ctx.save();
       ctx.beginPath(); ctx.ellipse(ex, ey, 1.55, 1.95, 0, 0, Math.PI * 2); ctx.clip();
       var irisG = ctx.createLinearGradient(0, ey - 1.8, 0, ey + 1.8);
-      irisG.addColorStop(0, "#1756a8"); irisG.addColorStop(0.45, cfg.eye[1]); irisG.addColorStop(1, cfg.eye[2]);
+      irisG.addColorStop(0, "#1f6fc4"); irisG.addColorStop(0.45, cfg.eye[1]); irisG.addColorStop(1, cfg.eye[2]);
       ell(ex + sign * 0.08, ey + 0.18, 1.14, 1.58, irisG);
       ell(ex + sign * 0.08, ey + 0.25, 0.52, 0.82, "#14203c");
       // ハイライト（大きくクリッと）
       ell(ex - 0.4, ey - 0.58, 0.4, 0.52, "#ffffff");
       ell(ex + 0.48, ey + 0.82, 0.2, 0.27, "rgba(255,255,255,0.9)");
-      // 上まぶたの薄い影
-      ctx.fillStyle = "rgba(20,60,110,0.22)";
-      ctx.fillRect(ex - 1.6, ey - 2, 3.2, 0.55);
       ctx.restore();
-      // 上まつ毛（丸い輪郭に沿って、目尻だけ少し跳ねる）
-      ctx.strokeStyle = "#23264a"; ctx.lineWidth = 1.1; ctx.lineCap = "round";
-      ctx.beginPath();
-      ctx.ellipse(ex, ey, 1.58, 1.98, 0, Math.PI * 1.04, Math.PI * 1.96);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(ex + sign * 1.5, ey - 0.55);
-      ctx.quadraticCurveTo(ex + sign * 1.95, ey - 0.85, ex + sign * 2.1, ey - 1.25);
-      ctx.stroke();
+      // 目の上の黒い縁（上まつ毛）は付けない。虹彩の色だけで目を表す
       // 下まつ毛（薄く）
-      ctx.strokeStyle = "rgba(35,38,74,0.35)"; ctx.lineWidth = 0.5;
+      ctx.strokeStyle = "rgba(35,38,74,0.22)"; ctx.lineWidth = 0.45;
       ctx.beginPath();
       ctx.ellipse(ex, ey, 1.45, 1.88, 0, Math.PI * 0.18, Math.PI * 0.82);
       ctx.stroke();
@@ -7622,7 +7616,7 @@
     [-2.75, 2.75].forEach(function (off) {
       var ex = cx + off * scale;
       ell(ex, eyeY, 1.55 * scale, 2.1 * scale, "#ffd9b8");
-      ctx.strokeStyle = "#23264a"; ctx.lineWidth = Math.max(1, 0.55 * scale); ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(120,85,110,0.75)"; ctx.lineWidth = Math.max(0.8, 0.38 * scale); ctx.lineCap = "round";
       ctx.beginPath();
       ctx.arc(ex, eyeY - 0.4 * scale, 1.35 * scale, Math.PI * 0.15, Math.PI * 0.85);
       ctx.stroke();
