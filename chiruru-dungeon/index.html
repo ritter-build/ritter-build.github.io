@@ -6963,81 +6963,122 @@
       arm(1, armSwing, casting);
     }
 
-    // エルフ耳
+    // エルフ耳（タイトルイラスト寄せ：細く長く、少し上向きに）
     function ear(sign) {
       var ex = x + sign * 5.2;
-      var earG = ctx.createLinearGradient(ex, 0, x + sign * 12.6, 0);
+      var earG = ctx.createLinearGradient(ex, 0, x + sign * 13, 0);
       earG.addColorStop(0, "#ffd9b8"); earG.addColorStop(1, "#ffbfa0");
       ctx.beginPath();
-      ctx.moveTo(ex, y + 3.4);
-      ctx.quadraticCurveTo(x + sign * 10.5, y + 0.6, x + sign * 12.8, y + 0.2);
-      ctx.quadraticCurveTo(x + sign * 9.5, y + 4.6, ex + sign * 0.4, y + 7.2);
+      ctx.moveTo(ex, y + 3.9);
+      ctx.quadraticCurveTo(x + sign * 10.6, y + 0.7, x + sign * 13.1, y - 0.3);
+      ctx.quadraticCurveTo(x + sign * 9.6, y + 4.2, ex + sign * 0.4, y + 6.7);
       ctx.closePath();
       ctx.fillStyle = earG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.7; ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(ex + sign * 1.2, y + 4.2);
-      ctx.quadraticCurveTo(x + sign * 9.2, y + 2, x + sign * 11, y + 1.4);
-      ctx.quadraticCurveTo(x + sign * 8.6, y + 4.4, ex + sign * 1.4, y + 6.2);
+      ctx.moveTo(ex + sign * 1.4, y + 4.4);
+      ctx.quadraticCurveTo(x + sign * 9.4, y + 1.9, x + sign * 11.4, y + 0.9);
+      ctx.quadraticCurveTo(x + sign * 8.8, y + 4.1, ex + sign * 1.6, y + 5.9);
       ctx.closePath();
-      ctx.fillStyle = "rgba(242,160,184,0.75)"; ctx.fill();
+      ctx.fillStyle = "rgba(242,160,184,0.55)"; ctx.fill();
     }
     if (side) ear(-1);
     else { ear(-1); ear(1); }
 
-    // 顔
+    // 顔（タイトルイラスト寄せ：細めの輪郭に小さく尖った顎、大人っぽく）
     var skinG = ctx.createRadialGradient(x - 2, y + 3, 1, x, y + 5.6, 7.5);
     skinG.addColorStop(0, "#fff0dc"); skinG.addColorStop(0.7, "#ffd9b8"); skinG.addColorStop(1, "#f4bd96");
     if (dir !== "up") {
-      ell(x + (side ? 0.8 : 0), y + 5.6, 6.1, 5.7, skinG);
-      ctx.strokeStyle = OUT; ctx.lineWidth = 0.7;
-      ctx.beginPath(); ctx.ellipse(x + (side ? 0.8 : 0), y + 5.6, 6.1, 5.7, 0, 0, Math.PI * 2); ctx.stroke();
+      var fx = x + (side ? 0.8 : 0);
+      ctx.beginPath();
+      ctx.moveTo(fx, y + 0.1);
+      ctx.bezierCurveTo(fx + 4.6, y + 0.4, fx + 5.8, y + 2.8, fx + 5.7, y + 5.4);
+      ctx.bezierCurveTo(fx + 5.6, y + 8.2, fx + 3.4, y + 10.6, fx + (side ? 0.7 : 0), y + 11.45);
+      ctx.bezierCurveTo(fx - 3.4, y + 10.6, fx - 5.6, y + 8.2, fx - 5.7, y + 5.4);
+      ctx.bezierCurveTo(fx - 5.8, y + 2.8, fx - 4.6, y + 0.4, fx, y + 0.1);
+      ctx.closePath();
+      ctx.fillStyle = skinG; ctx.fill();
+      ctx.strokeStyle = OUT; ctx.lineWidth = 0.7; ctx.stroke();
     }
 
-    function eye(ex, ey) {
-      ell(ex, ey, 1.45, 2.05, "#ffffff");
-      var irisG = ctx.createLinearGradient(0, ey - 1.8, 0, ey + 1.8);
-      irisG.addColorStop(0, cfg.eye[0]); irisG.addColorStop(0.55, cfg.eye[1]); irisG.addColorStop(1, cfg.eye[2]);
-      ell(ex, ey + 0.25, 1.12, 1.6, irisG);
-      ell(ex, ey + 0.35, 0.55, 0.85, "#1c1e42");
-      ell(ex - 0.42, ey - 0.55, 0.42, 0.55, "#ffffff");
-      ell(ex + 0.45, ey + 0.95, 0.26, 0.32, "rgba(255,255,255,0.9)");
-      // まつ毛
-      ctx.strokeStyle = "#23264a"; ctx.lineWidth = 1.05; ctx.lineCap = "round";
+    // 切れ長のアーモンド型の目（sign は目尻の向き）
+    function eye(ex, ey, sign) {
+      function almond() {
+        ctx.beginPath();
+        ctx.moveTo(ex - sign * 1.5, ey + 0.15);
+        ctx.quadraticCurveTo(ex - sign * 0.4, ey - 1.35, ex + sign * 1.5, ey - 0.25);
+        ctx.quadraticCurveTo(ex + sign * 0.3, ey + 1.15, ex - sign * 1.5, ey + 0.15);
+        ctx.closePath();
+      }
+      almond();
+      ctx.fillStyle = "#ffffff"; ctx.fill();
+      ctx.save();
+      almond(); ctx.clip();
+      var irisG = ctx.createLinearGradient(0, ey - 1.3, 0, ey + 1.2);
+      irisG.addColorStop(0, "#0f5f7a"); irisG.addColorStop(0.45, cfg.eye[1]); irisG.addColorStop(1, cfg.eye[2]);
+      ell(ex + sign * 0.1, ey + 0.05, 0.95, 1.3, irisG);
+      ell(ex + sign * 0.1, ey + 0.1, 0.42, 0.65, "#14203c");
+      ell(ex - sign * 0.25, ey - 0.5, 0.3, 0.38, "#ffffff");
+      ell(ex + sign * 0.5, ey + 0.65, 0.18, 0.22, "rgba(255,255,255,0.85)");
+      // 上まぶたの影
+      ctx.fillStyle = "rgba(20,60,90,0.35)";
+      ctx.fillRect(ex - 1.6, ey - 1.4, 3.2, 0.55);
+      ctx.restore();
+      // 上まつ毛（目尻へ流れるライン）
+      ctx.strokeStyle = "#23264a"; ctx.lineWidth = 1; ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.arc(ex, ey - 0.25, 1.55, Math.PI * 1.12, Math.PI * 1.88);
+      ctx.moveTo(ex - sign * 1.5, ey + 0.15);
+      ctx.quadraticCurveTo(ex - sign * 0.4, ey - 1.5, ex + sign * 1.55, ey - 0.3);
+      ctx.quadraticCurveTo(ex + sign * 1.85, ey - 0.42, ex + sign * 2.05, ey - 0.62);
       ctx.stroke();
-      ctx.lineWidth = 0.55;
-      ctx.strokeStyle = "rgba(35,38,74,0.45)";
+      // 二重のライン
+      ctx.strokeStyle = "rgba(160,135,150,0.55)"; ctx.lineWidth = 0.55;
       ctx.beginPath();
-      ctx.arc(ex, ey + 0.5, 1.4, Math.PI * 0.25, Math.PI * 0.75);
+      ctx.moveTo(ex - sign * 1.25, ey - 0.95);
+      ctx.quadraticCurveTo(ex, ey - 1.75, ex + sign * 1.35, ey - 1.05);
+      ctx.stroke();
+      // 下まつ毛
+      ctx.strokeStyle = "rgba(35,38,74,0.4)"; ctx.lineWidth = 0.5;
+      ctx.beginPath();
+      ctx.moveTo(ex - sign * 1.1, ey + 0.55);
+      ctx.quadraticCurveTo(ex + sign * 0.2, ey + 1.2, ex + sign * 1.25, ey + 0.3);
+      ctx.stroke();
+    }
+    // 細くゆるやかな眉
+    function brow(bx, by, sign) {
+      ctx.strokeStyle = "rgba(135,125,160,0.8)"; ctx.lineWidth = 0.6; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(bx - sign * 1.55, by + 0.25);
+      ctx.quadraticCurveTo(bx - sign * 0.2, by - 0.45, bx + sign * 1.6, by + 0.05);
       ctx.stroke();
     }
     if (dir === "down") {
-      eye(x - 2.75, y + 6.3);
-      eye(x + 2.75, y + 6.3);
-      // 眉
-      ctx.strokeStyle = "rgba(120,110,150,0.8)"; ctx.lineWidth = 0.75; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.arc(x - 2.75, y + 4.6, 1.7, Math.PI * 1.2, Math.PI * 1.75); ctx.stroke();
-      ctx.beginPath(); ctx.arc(x + 2.75, y + 4.6, 1.7, Math.PI * 1.25, Math.PI * 1.8); ctx.stroke();
-      // 鼻と口
-      ell(x, y + 8.1, 0.42, 0.34, "#e8a888");
-      ctx.fillStyle = "#c85a6e";
+      eye(x - 2.8, y + 6.45, -1);
+      eye(x + 2.8, y + 6.45, 1);
+      brow(x - 2.8, y + 4.35, -1);
+      brow(x + 2.8, y + 4.35, 1);
+      // 鼻は小さな影だけ
+      ell(x, y + 8.35, 0.3, 0.22, "rgba(232,168,136,0.8)");
+      // 小さく閉じた微笑み
+      ctx.strokeStyle = "#c96a7a"; ctx.lineWidth = 0.8; ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.arc(x, y + 8.9, 1.15, Math.PI * 0.08, Math.PI * 0.92);
-      ctx.quadraticCurveTo(x, y + 9.6, x - 1.1, y + 9.1);
-      ctx.closePath(); ctx.fill();
-      ell(x, y + 9.45, 0.62, 0.34, "#f28aa0");
-      // ほっぺ
-      ell(x - 4.5, y + 8.5, 1.55, 0.95, "rgba(255,150,165,0.55)");
-      ell(x + 4.5, y + 8.5, 1.55, 0.95, "rgba(255,150,165,0.55)");
+      ctx.moveTo(x - 0.85, y + 9.5);
+      ctx.quadraticCurveTo(x, y + 10.15, x + 0.85, y + 9.5);
+      ctx.stroke();
+      ell(x, y + 10.05, 0.5, 0.2, "rgba(242,160,175,0.5)");
+      // ほっぺ（薄く高めに）
+      ell(x - 4.05, y + 8.25, 1.25, 0.68, "rgba(255,150,165,0.3)");
+      ell(x + 4.05, y + 8.25, 1.25, 0.68, "rgba(255,150,165,0.3)");
     } else if (side) {
-      eye(x + 3.4, y + 6.3);
-      ctx.strokeStyle = "rgba(120,110,150,0.8)"; ctx.lineWidth = 0.75; ctx.lineCap = "round";
-      ctx.beginPath(); ctx.arc(x + 3.4, y + 4.6, 1.7, Math.PI * 1.25, Math.PI * 1.8); ctx.stroke();
-      ctx.strokeStyle = "#c85a6e"; ctx.lineWidth = 0.9;
-      ctx.beginPath(); ctx.arc(x + 5.4, y + 8.6, 0.95, Math.PI * 0.15, Math.PI * 0.8); ctx.stroke();
-      ell(x + 2.2, y + 8.6, 1.5, 0.9, "rgba(255,150,165,0.55)");
+      eye(x + 3.5, y + 6.45, 1);
+      brow(x + 3.5, y + 4.35, 1);
+      ell(x + 5.9, y + 8.3, 0.28, 0.2, "rgba(232,168,136,0.8)");
+      ctx.strokeStyle = "#c96a7a"; ctx.lineWidth = 0.8; ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(x + 4.7, y + 9.55);
+      ctx.quadraticCurveTo(x + 5.35, y + 10, x + 5.95, y + 9.5);
+      ctx.stroke();
+      ell(x + 2.1, y + 8.25, 1.2, 0.65, "rgba(255,150,165,0.3)");
     }
 
     // 髪（前髪とサイドの毛束／後ろ向きは全体）
@@ -7062,30 +7103,38 @@
       var hx = side ? x + 0.4 : x;
       ctx.beginPath();
       ctx.moveTo(hx - 6.6, y + 9.5);
-      ctx.bezierCurveTo(hx - 7.6, y + 1.5, hx - 4.2, y - 1.8, hx, y - 1.8);
-      ctx.bezierCurveTo(hx + 4.2, y - 1.8, hx + 7.6, y + 1.5, hx + 6.6, y + 9.5);
-      ctx.quadraticCurveTo(hx + 5.4, y + 6.4, hx + 5.2, y + 3.6);
-      // スカラップの前髪
-      var bangs = side ? [3.4, 1.2, -1.2, -3.6] : [3.9, 1.95, 0, -1.95, -3.9];
-      var prevX = hx + 5.2;
-      bangs.forEach(function (off) {
-        ctx.quadraticCurveTo(hx + (prevX - hx + off) / 2, y + 5.6, hx + off, y + 3.7);
-        prevX = hx + off;
+      ctx.bezierCurveTo(hx - 7.3, y + 1.4, hx - 4.1, y - 1.9, hx, y - 1.9);
+      ctx.bezierCurveTo(hx + 4.1, y - 1.9, hx + 7.3, y + 1.4, hx + 6.6, y + 9.5);
+      ctx.quadraticCurveTo(hx + 5.9, y + 6.6, hx + 5.7, y + 4);
+      // センター分けの細い前髪（毛先が尖り、額がのぞく）
+      var fringe = side
+        ? [[5.3, 3.5, 4.6, 4.5], [3.4, 2.9, 2.2, 3.9], [0.8, 2.6, -0.6, 3.6],
+           [-2.2, 2.7, -3.8, 4.2], [-5, 3.4, -5.7, 4]]
+        : [[5.1, 3.4, 4.5, 4.7], [3.6, 2.75, 2.7, 4.15], [1.85, 2.5, 1, 3.8],
+           [0.45, 2.25, 0, 2.65], [-0.45, 2.25, -1, 3.8], [-1.85, 2.5, -2.7, 4.15],
+           [-3.6, 2.75, -4.5, 4.7], [-5.1, 3.4, -5.7, 4]];
+      fringe.forEach(function (f) {
+        ctx.quadraticCurveTo(hx + f[0], y + f[1], hx + f[2], y + f[3]);
       });
-      ctx.quadraticCurveTo(hx - 5.4, y + 6.4, hx - 6.6, y + 9.5);
+      ctx.quadraticCurveTo(hx - 5.9, y + 6.6, hx - 6.6, y + 9.5);
       ctx.closePath();
       ctx.fillStyle = hairG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.8; ctx.stroke();
-      // サイドの毛束
+      // 顔まわりの長い毛束（胸元まで細く尖る）
       [-1, 1].forEach(function (sign) {
         if (side && sign > 0) return;
         ctx.beginPath();
-        ctx.moveTo(hx + sign * 5.4, y + 3);
-        ctx.quadraticCurveTo(hx + sign * 7, y + 8, hx + sign * 6.2, y + 12.6);
-        ctx.quadraticCurveTo(hx + sign * 4.9, y + 9, hx + sign * 4.6, y + 4.4);
+        ctx.moveTo(hx + sign * 5.3, y + 2.8);
+        ctx.quadraticCurveTo(hx + sign * 6.9, y + 8.5, hx + sign * 5.85, y + 14.6);
+        ctx.quadraticCurveTo(hx + sign * 4.75, y + 9.5, hx + sign * 4.5, y + 4.2);
         ctx.closePath();
         ctx.fillStyle = hairG; ctx.fill();
         ctx.strokeStyle = OUT; ctx.lineWidth = 0.65; ctx.stroke();
+        ctx.strokeStyle = "rgba(120,140,200,0.5)"; ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(hx + sign * 5.5, y + 4.6);
+        ctx.quadraticCurveTo(hx + sign * 6.1, y + 9.5, hx + sign * 5.8, y + 13.6);
+        ctx.stroke();
       });
     }
     // 髪の艶とアホ毛
@@ -7093,10 +7142,10 @@
     ctx.beginPath();
     ctx.arc(x + (side ? 0.4 : 0), y + 3.4, 5.1, Math.PI * 1.18, Math.PI * 1.62);
     ctx.stroke();
-    ctx.strokeStyle = "#dfe8fb"; ctx.lineWidth = 1;
+    ctx.strokeStyle = "rgba(223,232,251,0.85)"; ctx.lineWidth = 0.8;
     ctx.beginPath();
-    ctx.moveTo(x + 0.4, y - 1.7);
-    ctx.quadraticCurveTo(x + 2.6, y - 4.6, x + 4.4, y - 3.4 + Math.sin(t / 480) * 0.5);
+    ctx.moveTo(x + 0.3, y - 1.8);
+    ctx.quadraticCurveTo(x + 1.8, y - 3.7, x + 3.2, y - 2.9 + Math.sin(t / 480) * 0.35);
     ctx.stroke();
 
     // 襟と胸のリボン（正面のみ）
