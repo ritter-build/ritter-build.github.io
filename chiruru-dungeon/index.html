@@ -890,18 +890,18 @@
   var ending = null;         // {phase, start, chestOpen, chestSound, nextBoom, endShown}
   var chiruruPose = null;    // タイトル／エンディングで手をかざすポーズ（"cast"）
 
-  // ゲーム中のチルルのビジュアル：タイトルイラスト寄せ（白フリルドレス＋茶色ハーネス＋小さな茶色リボン）
+  // ゲーム中のチルルのビジュアル：白フリルドレス＋茶色ハーネス＋最初の大きなピンクリボン
   var CHIRURU = {
     dress: ["#ffffff", "#f4eee1", "#d3c6a8"], dressLine: "rgba(140,120,90,0.55)",
     sleeve: ["#ffffff", "#ddd2ba"], trim: "rgba(255,255,255,0.95)",
     apron: false, belt: "#6a4a2a", buckle: "#d8a83a", harness: true,
-    ribbon: ["#8a6a4a", "#4a3421", "#6a4a2a", "#c8a878"], ribbonLine: "rgba(60,40,20,0.6)",
-    ribbonScale: 0.62, ribbonTail: false, chest: null, chestScale: 1,
+    ribbon: ["#ffc2da", "#f27aa5", "#f78fb8", "#ffe9f2"], ribbonLine: "rgba(190,80,120,0.55)",
+    ribbonScale: 1.08, ribbonTail: false, chest: null, chestScale: 1,
     collar: "#ffffff", shoe: ["#4a4a55", "#17171f"], shoeAccent: "#2c2c36", sole: "#0e0e14",
-    maryJane: true, sock: "#ffffff",
-    eye: ["#37c8d8", "#1d9ec4", "#37e0c8"],
+    maryJane: true, sock: "#ffd7e6",
+    eye: ["#63d8f8", "#2a9be0", "#37e0c8"],
     hair: ["#ffffff", "#eef2fd", "#c9d4f2", "#9db0dc"],
-    frill: 2, frillColor: "rgba(255,255,255,0.95)", cape: null, scarf: null, stars: false, ornament: null
+    frill: 2, frillColor: "rgba(185,200,232,0.9)", cape: null, scarf: null, stars: false, ornament: null
   };
 
   var hasFireMagic = false;
@@ -6674,7 +6674,7 @@
     var ground = Math.round(player.y);
     var feet = ground - Math.round(player.lift || 0); // 風の浮遊中は体が浮く
     var bob = player.moving && !leap ? (player.frame ? -1 : 0) : Math.sin(t / 620) * 0.35;
-    var y = feet - 18 + bob;
+    var y = feet - 20 + bob;
     var fallP = falling ? Math.min(1, (now() - falling.start) / 620) : 0;
     ctx.save();
     // 被弾後の無敵時間は点滅する
@@ -6728,19 +6728,19 @@
 
     // ツインテール（体の後ろ）
     function tail(sign, sw) {
-      var rootX = x + sign * 5.6, rootY = y + 2.6;
-      var tipX = x + sign * 10.4 + sw, tipY = feet - 2.6;
+      var rootX = x + sign * 6.2, rootY = y + 3;
+      var tipX = x + sign * 10.1 + sw, tipY = feet - 1.7;
       ctx.beginPath();
-      ctx.moveTo(rootX - sign * 1.6, rootY);
-      ctx.bezierCurveTo(x + sign * 10.8, y + 6, x + sign * 11.6 + sw, feet - 10, tipX, tipY);
-      ctx.bezierCurveTo(x + sign * 8.2 + sw * 0.6, feet - 9, x + sign * 6.4, y + 9, rootX + sign * 1.8, rootY + 1.4);
+      ctx.moveTo(rootX - sign * 1.7, rootY);
+      ctx.bezierCurveTo(x + sign * 11.3, y + 6.5, x + sign * 11.7 + sw, feet - 9, tipX, tipY);
+      ctx.bezierCurveTo(x + sign * 7.1 + sw * 0.6, feet - 8.5, x + sign * 6.3, y + 9, rootX + sign * 2, rootY + 1.3);
       ctx.closePath();
       ctx.fillStyle = hairG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.8; ctx.stroke();
       // 毛束の線
       ctx.strokeStyle = "rgba(120,140,200,0.5)"; ctx.lineWidth = 0.7;
       for (var i = 0; i < 3; i++) {
-        var off = sign * (7.4 + i * 1.5);
+        var off = sign * (7.9 + i * 1.35);
         ctx.beginPath();
         ctx.moveTo(x + off, y + 5 + i);
         ctx.quadraticCurveTo(x + off + sign * 2 + sw * 0.7, feet - 10, tipX - sign * (0.6 + i * 0.7), tipY + 1.4);
@@ -6749,8 +6749,8 @@
       // 艶
       ctx.strokeStyle = "rgba(255,255,255,0.75)"; ctx.lineWidth = 1.1;
       ctx.beginPath();
-      ctx.moveTo(x + sign * 8.6, y + 5.5);
-      ctx.quadraticCurveTo(x + sign * 10.2 + sw * 0.6, feet - 11, tipX - sign * 1.2, tipY + 2.6);
+      ctx.moveTo(x + sign * 9.1, y + 5.8);
+      ctx.quadraticCurveTo(x + sign * 10.5 + sw * 0.6, feet - 10, tipX - sign * 1.2, tipY + 2.8);
       ctx.stroke();
     }
     if (side) {
@@ -6784,32 +6784,36 @@
 
     // 脚とブーツ
     function leg(lx, liftUp) {
-      var hipY = feet - 5.4, ankleY = feet - 1.6 - liftUp;
-      ctx.strokeStyle = "#ffd9b8"; ctx.lineWidth = 2.9; ctx.lineCap = "round";
+      var hipY = feet - 6.6, ankleY = feet - 1.7 - liftUp;
+      ctx.strokeStyle = "rgba(35,38,74,0.4)"; ctx.lineWidth = 3.8; ctx.lineCap = "round";
       ctx.beginPath(); ctx.moveTo(lx, hipY); ctx.lineTo(lx, ankleY); ctx.stroke();
-      // 靴下
-      ctx.strokeStyle = cfg.sock; ctx.lineWidth = 3;
-      ctx.beginPath(); ctx.moveTo(lx, ankleY - 1.1); ctx.lineTo(lx, ankleY - 0.2); ctx.stroke();
+      ctx.strokeStyle = "#ffc79f"; ctx.lineWidth = 3; ctx.lineCap = "round";
+      ctx.beginPath(); ctx.moveTo(lx, hipY); ctx.lineTo(lx, ankleY); ctx.stroke();
+      // 靴下（リボンとお揃いのピンクのライン入り）
+      ctx.strokeStyle = cfg.sock; ctx.lineWidth = 3.1;
+      ctx.beginPath(); ctx.moveTo(lx, ankleY - 1.05); ctx.lineTo(lx, ankleY - 0.2); ctx.stroke();
+      ctx.strokeStyle = "#f78fb8"; ctx.lineWidth = 0.7;
+      ctx.beginPath(); ctx.moveTo(lx - 1.4, ankleY - 0.95); ctx.lineTo(lx + 1.4, ankleY - 0.95); ctx.stroke();
       // 靴（案によってブーツ／ストラップシューズ）
       var bootG = ctx.createLinearGradient(0, ankleY - 1, 0, feet + 0.6);
       bootG.addColorStop(0, cfg.shoe[0]); bootG.addColorStop(1, cfg.shoe[1]);
-      rr(lx - 1.9, ankleY - 0.9, 4.1, 2.3 - liftUp * 0.4, 1);
+      rr(lx - 2, ankleY - 0.7, 4.4, 2 - liftUp * 0.4, 1);
       ctx.fillStyle = bootG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.6; ctx.stroke();
-      ell(lx + 1.9, ankleY + 0.5, 1.1, 0.9, cfg.shoeAccent);
+      ell(lx + 2.1, ankleY + 0.55, 1.15, 0.95, cfg.shoeAccent);
       if (cfg.maryJane) {
         ctx.strokeStyle = cfg.shoeAccent; ctx.lineWidth = 0.9;
-        ctx.beginPath(); ctx.moveTo(lx - 1.7, ankleY - 0.7); ctx.lineTo(lx + 1.9, ankleY - 0.7); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(lx - 1.9, ankleY - 0.75); ctx.lineTo(lx + 2.2, ankleY - 0.75); ctx.stroke();
         ell(lx + 0.2, ankleY - 0.7, 0.45, 0.45, "#f0d488");
       }
-      rect(lx - 1.9, feet - 0.4 - liftUp, 4.4, 0.8, cfg.sole);
+      rect(lx - 2, feet - 0.4 - liftUp, 4.6, 0.8, cfg.sole);
     }
     if (side) {
       leg(x - 1 + step, step > 0 ? 0.8 : 0);
       leg(x - 1 - step, step < 0 ? 0.8 : 0);
     } else {
-      leg(x - 2.7, step > 0 ? 0.9 : 0);
-      leg(x + 2.7, step < 0 ? 0.9 : 0);
+      leg(x - 3.2, step > 0 ? 0.9 : 0);
+      leg(x + 3.2, step < 0 ? 0.9 : 0);
     }
 
     // ドレス
@@ -6817,7 +6821,7 @@
     dressG.addColorStop(0, cfg.dress[0]);
     dressG.addColorStop(0.55, cfg.dress[1]);
     dressG.addColorStop(1, cfg.dress[2]);
-    var hemY = feet - 4.2 + (player.moving ? Math.abs(sway) * 0.35 : 0);
+    var hemY = feet - 7 + (player.moving ? Math.abs(sway) * 0.35 : 0);
     ctx.beginPath();
     if (side) {
       ctx.moveTo(x - 3.4, y + 10);
@@ -6829,11 +6833,11 @@
     } else {
       ctx.moveTo(x - 4.4, y + 10);
       ctx.quadraticCurveTo(x, y + 9.2, x + 4.4, y + 10);
-      ctx.quadraticCurveTo(x + 5.2, y + 12.6, x + 7.2, hemY);
+      ctx.quadraticCurveTo(x + 5.4, y + 12.4, x + 7.5, hemY);
       // フリルの裾
       for (var fi = 0; fi < 4; fi++) {
-        var fx0 = x + 7.2 - fi * 3.6;
-        ctx.quadraticCurveTo(fx0 - 1.8, hemY + 1.7, fx0 - 3.6, hemY);
+        var fx0 = x + 7.5 - fi * 3.75;
+        ctx.quadraticCurveTo(fx0 - 1.85, hemY + 1.05, fx0 - 3.75, hemY);
       }
       ctx.quadraticCurveTo(x - 5.2, y + 12.6, x - 4.4, y + 10);
     }
@@ -6842,8 +6846,8 @@
     ctx.strokeStyle = cfg.dressLine; ctx.lineWidth = 0.8; ctx.stroke();
     // スカートのフリル段（白フリル案など）
     for (var fri = 0; fri < cfg.frill; fri++) {
-      var frY = y + 13.9 + fri * 2.1;
-      var frW = side ? 5.2 : 5.6 + fri * 0.7;
+      var frY = hemY - 1.2 + fri * 0.85;
+      var frW = side ? 5.3 + fri * 0.5 : 5.7 + fri * 0.85;
       ctx.strokeStyle = cfg.frillColor; ctx.lineWidth = 1.05; ctx.lineCap = "round";
       ctx.beginPath();
       var frSteps = 4;
@@ -6864,8 +6868,8 @@
     // 裾の縁取り
     ctx.strokeStyle = cfg.trim; ctx.lineWidth = 1.1;
     ctx.beginPath();
-    ctx.moveTo(x - 6.4, hemY - 0.4);
-    ctx.quadraticCurveTo(x, hemY + 1.6, x + 6.4, hemY - 0.4);
+    ctx.moveTo(x - 7, hemY - 0.35);
+    ctx.quadraticCurveTo(x, hemY + 1, x + 7, hemY - 0.35);
     ctx.stroke();
     if (cfg.apron && dir === "down") {
       // 白いエプロン
@@ -6885,23 +6889,23 @@
     if (cfg.harness) {
       ctx.strokeStyle = cfg.belt; ctx.lineWidth = 1.5; ctx.lineCap = "round";
       if (side) {
-        ctx.beginPath(); ctx.moveTo(x + 2.8, y + 10.2); ctx.lineTo(x - 0.6, y + 13.1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + 2.8, y + 10.2); ctx.lineTo(x - 0.6, y + 11.5); ctx.stroke();
       } else if (dir === "up") {
-        ctx.beginPath(); ctx.moveTo(x - 3.4, y + 10.4); ctx.lineTo(x + 3.4, y + 13.1); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x + 3.4, y + 10.4); ctx.lineTo(x - 3.4, y + 13.1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - 3.4, y + 10.4); ctx.lineTo(x + 3.4, y + 11.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + 3.4, y + 10.4); ctx.lineTo(x - 3.4, y + 11.5); ctx.stroke();
       } else {
-        ctx.beginPath(); ctx.moveTo(x - 3.4, y + 10.2); ctx.lineTo(x - 0.4, y + 13.1); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(x + 3.4, y + 10.2); ctx.lineTo(x + 0.4, y + 13.1); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x - 3.4, y + 10.2); ctx.lineTo(x - 0.4, y + 11.5); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(x + 3.4, y + 10.2); ctx.lineTo(x + 0.4, y + 11.5); ctx.stroke();
       }
     }
     // ベルト
     ctx.strokeStyle = cfg.belt; ctx.lineWidth = cfg.harness ? 1.9 : 1.3;
     ctx.beginPath();
-    ctx.moveTo(x - 4.6, y + 12.7);
-    ctx.quadraticCurveTo(x, y + 13.5, x + 4.6, y + 12.7);
+    ctx.moveTo(x - 4.6, y + 11.45);
+    ctx.quadraticCurveTo(x, y + 12.05, x + 4.6, y + 11.45);
     ctx.stroke();
-    ell(x, y + 13.2, 1.15, 1.15, cfg.buckle);
-    ell(x - 0.35, y + 12.85, 0.4, 0.4, "#fff6d8");
+    ell(x, y + 11.73, 1.15, 1.15, cfg.buckle);
+    ell(x - 0.35, y + 11.38, 0.4, 0.4, "#fff6d8");
     // スカーフ（冒険者案）
     if (cfg.scarf && dir !== "up") {
       ctx.strokeStyle = cfg.scarf; ctx.lineWidth = 1.9; ctx.lineCap = "round";
@@ -6929,9 +6933,9 @@
       if (raised) {
         hx = x + sign * 6.4; hy = y + 6.2;
       } else if (side) {
-        hx = x + 3.4 + swing; hy = y + 15.2;
+        hx = x + 3.4 + swing; hy = y + 14.9;
       } else {
-        hx = x + sign * 6.1; hy = y + 15.4 + swing;
+        hx = x + sign * 6.2; hy = y + 15 + swing;
       }
       // パフスリーブ
       var slG = ctx.createRadialGradient(sx - 0.8, sy - 0.8, 0.5, sx, sy, 3);
@@ -6963,122 +6967,110 @@
       arm(1, armSwing, casting);
     }
 
-    // エルフ耳（タイトルイラスト寄せ：細く長く、少し上向きに）
+    // エルフ耳（大きなリボンの下から横に覗く）
     function ear(sign) {
-      var ex = x + sign * 5.2;
+      var ex = x + sign * 5.6;
       var earG = ctx.createLinearGradient(ex, 0, x + sign * 13, 0);
       earG.addColorStop(0, "#ffd9b8"); earG.addColorStop(1, "#ffbfa0");
       ctx.beginPath();
-      ctx.moveTo(ex, y + 3.9);
-      ctx.quadraticCurveTo(x + sign * 10.6, y + 0.7, x + sign * 13.1, y - 0.3);
-      ctx.quadraticCurveTo(x + sign * 9.6, y + 4.2, ex + sign * 0.4, y + 6.7);
+      ctx.moveTo(ex, y + 4.1);
+      ctx.quadraticCurveTo(x + sign * 10.4, y + 1.3, x + sign * 12.7, y + 0.4);
+      ctx.quadraticCurveTo(x + sign * 9.4, y + 4.5, ex + sign * 0.4, y + 6.9);
       ctx.closePath();
       ctx.fillStyle = earG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.7; ctx.stroke();
       ctx.beginPath();
-      ctx.moveTo(ex + sign * 1.4, y + 4.4);
-      ctx.quadraticCurveTo(x + sign * 9.4, y + 1.9, x + sign * 11.4, y + 0.9);
-      ctx.quadraticCurveTo(x + sign * 8.8, y + 4.1, ex + sign * 1.6, y + 5.9);
+      ctx.moveTo(ex + sign * 1.4, y + 4.6);
+      ctx.quadraticCurveTo(x + sign * 9.2, y + 2.4, x + sign * 11.1, y + 1.5);
+      ctx.quadraticCurveTo(x + sign * 8.6, y + 4.4, ex + sign * 1.6, y + 6.1);
       ctx.closePath();
       ctx.fillStyle = "rgba(242,160,184,0.55)"; ctx.fill();
     }
     if (side) ear(-1);
     else { ear(-1); ear(1); }
 
-    // 顔（タイトルイラスト寄せ：細めの輪郭に小さく尖った顎、大人っぽく）
+    // 顔（丸みのある輪郭にふっくらした頬）
     var skinG = ctx.createRadialGradient(x - 2, y + 3, 1, x, y + 5.6, 7.5);
     skinG.addColorStop(0, "#fff0dc"); skinG.addColorStop(0.7, "#ffd9b8"); skinG.addColorStop(1, "#f4bd96");
     if (dir !== "up") {
       var fx = x + (side ? 0.8 : 0);
       ctx.beginPath();
-      ctx.moveTo(fx, y + 0.1);
-      ctx.bezierCurveTo(fx + 4.6, y + 0.4, fx + 5.8, y + 2.8, fx + 5.7, y + 5.4);
-      ctx.bezierCurveTo(fx + 5.6, y + 8.2, fx + 3.4, y + 10.6, fx + (side ? 0.7 : 0), y + 11.45);
-      ctx.bezierCurveTo(fx - 3.4, y + 10.6, fx - 5.6, y + 8.2, fx - 5.7, y + 5.4);
-      ctx.bezierCurveTo(fx - 5.8, y + 2.8, fx - 4.6, y + 0.4, fx, y + 0.1);
+      ctx.moveTo(fx, y + 0.2);
+      ctx.bezierCurveTo(fx + 4.9, y + 0.5, fx + 6.1, y + 2.9, fx + 6, y + 5.6);
+      ctx.bezierCurveTo(fx + 5.9, y + 8.6, fx + 3.6, y + 11, fx + (side ? 0.8 : 0), y + 11.25);
+      ctx.bezierCurveTo(fx - 3.6, y + 11, fx - 5.9, y + 8.6, fx - 6, y + 5.6);
+      ctx.bezierCurveTo(fx - 6.1, y + 2.9, fx - 4.9, y + 0.5, fx, y + 0.2);
       ctx.closePath();
       ctx.fillStyle = skinG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.7; ctx.stroke();
     }
 
-    // 切れ長のアーモンド型の目（sign は目尻の向き）
+    // クリッと丸く少し大きい目（sign は目尻の向き）
     function eye(ex, ey, sign) {
-      function almond() {
-        ctx.beginPath();
-        ctx.moveTo(ex - sign * 1.5, ey + 0.15);
-        ctx.quadraticCurveTo(ex - sign * 0.4, ey - 1.35, ex + sign * 1.5, ey - 0.25);
-        ctx.quadraticCurveTo(ex + sign * 0.3, ey + 1.15, ex - sign * 1.5, ey + 0.15);
-        ctx.closePath();
-      }
-      almond();
-      ctx.fillStyle = "#ffffff"; ctx.fill();
+      // 白目
+      ell(ex, ey, 1.55, 1.95, "#ffffff");
       ctx.save();
-      almond(); ctx.clip();
-      var irisG = ctx.createLinearGradient(0, ey - 1.3, 0, ey + 1.2);
-      irisG.addColorStop(0, "#0f5f7a"); irisG.addColorStop(0.45, cfg.eye[1]); irisG.addColorStop(1, cfg.eye[2]);
-      ell(ex + sign * 0.1, ey + 0.05, 0.95, 1.3, irisG);
-      ell(ex + sign * 0.1, ey + 0.1, 0.42, 0.65, "#14203c");
-      ell(ex - sign * 0.25, ey - 0.5, 0.3, 0.38, "#ffffff");
-      ell(ex + sign * 0.5, ey + 0.65, 0.18, 0.22, "rgba(255,255,255,0.85)");
-      // 上まぶたの影
-      ctx.fillStyle = "rgba(20,60,90,0.35)";
-      ctx.fillRect(ex - 1.6, ey - 1.4, 3.2, 0.55);
+      ctx.beginPath(); ctx.ellipse(ex, ey, 1.55, 1.95, 0, 0, Math.PI * 2); ctx.clip();
+      var irisG = ctx.createLinearGradient(0, ey - 1.8, 0, ey + 1.8);
+      irisG.addColorStop(0, "#1756a8"); irisG.addColorStop(0.45, cfg.eye[1]); irisG.addColorStop(1, cfg.eye[2]);
+      ell(ex + sign * 0.08, ey + 0.18, 1.14, 1.58, irisG);
+      ell(ex + sign * 0.08, ey + 0.25, 0.52, 0.82, "#14203c");
+      // ハイライト（大きくクリッと）
+      ell(ex - 0.4, ey - 0.58, 0.4, 0.52, "#ffffff");
+      ell(ex + 0.48, ey + 0.82, 0.2, 0.27, "rgba(255,255,255,0.9)");
+      // 上まぶたの薄い影
+      ctx.fillStyle = "rgba(20,60,110,0.22)";
+      ctx.fillRect(ex - 1.6, ey - 2, 3.2, 0.55);
       ctx.restore();
-      // 上まつ毛（目尻へ流れるライン）
-      ctx.strokeStyle = "#23264a"; ctx.lineWidth = 1; ctx.lineCap = "round";
+      // 上まつ毛（丸い輪郭に沿って、目尻だけ少し跳ねる）
+      ctx.strokeStyle = "#23264a"; ctx.lineWidth = 1.1; ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(ex - sign * 1.5, ey + 0.15);
-      ctx.quadraticCurveTo(ex - sign * 0.4, ey - 1.5, ex + sign * 1.55, ey - 0.3);
-      ctx.quadraticCurveTo(ex + sign * 1.85, ey - 0.42, ex + sign * 2.05, ey - 0.62);
+      ctx.ellipse(ex, ey, 1.58, 1.98, 0, Math.PI * 1.04, Math.PI * 1.96);
       ctx.stroke();
-      // 二重のライン
-      ctx.strokeStyle = "rgba(160,135,150,0.55)"; ctx.lineWidth = 0.55;
       ctx.beginPath();
-      ctx.moveTo(ex - sign * 1.25, ey - 0.95);
-      ctx.quadraticCurveTo(ex, ey - 1.75, ex + sign * 1.35, ey - 1.05);
+      ctx.moveTo(ex + sign * 1.5, ey - 0.55);
+      ctx.quadraticCurveTo(ex + sign * 1.95, ey - 0.85, ex + sign * 2.1, ey - 1.25);
       ctx.stroke();
-      // 下まつ毛
-      ctx.strokeStyle = "rgba(35,38,74,0.4)"; ctx.lineWidth = 0.5;
+      // 下まつ毛（薄く）
+      ctx.strokeStyle = "rgba(35,38,74,0.35)"; ctx.lineWidth = 0.5;
       ctx.beginPath();
-      ctx.moveTo(ex - sign * 1.1, ey + 0.55);
-      ctx.quadraticCurveTo(ex + sign * 0.2, ey + 1.2, ex + sign * 1.25, ey + 0.3);
+      ctx.ellipse(ex, ey, 1.45, 1.88, 0, Math.PI * 0.18, Math.PI * 0.82);
       ctx.stroke();
     }
-    // 細くゆるやかな眉
+    // 細い眉
     function brow(bx, by, sign) {
-      ctx.strokeStyle = "rgba(135,125,160,0.8)"; ctx.lineWidth = 0.6; ctx.lineCap = "round";
+      ctx.strokeStyle = "rgba(140,115,160,0.9)"; ctx.lineWidth = 0.55; ctx.lineCap = "round";
       ctx.beginPath();
-      ctx.moveTo(bx - sign * 1.55, by + 0.25);
-      ctx.quadraticCurveTo(bx - sign * 0.2, by - 0.45, bx + sign * 1.6, by + 0.05);
+      ctx.moveTo(bx - sign * 1.5, by + 0.22);
+      ctx.quadraticCurveTo(bx - sign * 0.15, by - 0.42, bx + sign * 1.55, by + 0.02);
       ctx.stroke();
     }
     if (dir === "down") {
-      eye(x - 2.8, y + 6.45, -1);
-      eye(x + 2.8, y + 6.45, 1);
-      brow(x - 2.8, y + 4.35, -1);
-      brow(x + 2.8, y + 4.35, 1);
+      eye(x - 2.85, y + 7, -1);
+      eye(x + 2.85, y + 7, 1);
+      brow(x - 2.85, y + 4.75, -1);
+      brow(x + 2.85, y + 4.75, 1);
       // 鼻は小さな影だけ
-      ell(x, y + 8.35, 0.3, 0.22, "rgba(232,168,136,0.8)");
-      // 小さく閉じた微笑み
-      ctx.strokeStyle = "#c96a7a"; ctx.lineWidth = 0.8; ctx.lineCap = "round";
+      ell(x, y + 8.75, 0.3, 0.22, "rgba(232,168,136,0.8)");
+      // 小さく開いた笑い口
+      ctx.fillStyle = "#b84a5e";
       ctx.beginPath();
-      ctx.moveTo(x - 0.85, y + 9.5);
-      ctx.quadraticCurveTo(x, y + 10.15, x + 0.85, y + 9.5);
-      ctx.stroke();
-      ell(x, y + 10.05, 0.5, 0.2, "rgba(242,160,175,0.5)");
-      // ほっぺ（薄く高めに）
-      ell(x - 4.05, y + 8.25, 1.25, 0.68, "rgba(255,150,165,0.3)");
-      ell(x + 4.05, y + 8.25, 1.25, 0.68, "rgba(255,150,165,0.3)");
+      ctx.arc(x, y + 9.55, 0.88, 0, Math.PI);
+      ctx.closePath(); ctx.fill();
+      ell(x, y + 10.08, 0.46, 0.26, "#f78fa8");
+      // ほっぺ
+      ell(x - 4.3, y + 8.65, 1.35, 0.75, "rgba(255,145,165,0.38)");
+      ell(x + 4.3, y + 8.65, 1.35, 0.75, "rgba(255,145,165,0.38)");
     } else if (side) {
-      eye(x + 3.5, y + 6.45, 1);
-      brow(x + 3.5, y + 4.35, 1);
-      ell(x + 5.9, y + 8.3, 0.28, 0.2, "rgba(232,168,136,0.8)");
-      ctx.strokeStyle = "#c96a7a"; ctx.lineWidth = 0.8; ctx.lineCap = "round";
+      eye(x + 3.6, y + 7, 1);
+      brow(x + 3.6, y + 4.75, 1);
+      ell(x + 6.05, y + 8.7, 0.28, 0.2, "rgba(232,168,136,0.8)");
+      ctx.fillStyle = "#b84a5e";
       ctx.beginPath();
-      ctx.moveTo(x + 4.7, y + 9.55);
-      ctx.quadraticCurveTo(x + 5.35, y + 10, x + 5.95, y + 9.5);
-      ctx.stroke();
-      ell(x + 2.1, y + 8.25, 1.2, 0.65, "rgba(255,150,165,0.3)");
+      ctx.arc(x + 5.35, y + 9.6, 0.72, 0, Math.PI);
+      ctx.closePath(); ctx.fill();
+      ell(x + 5.35, y + 10.05, 0.38, 0.22, "#f78fa8");
+      ell(x + 2.15, y + 8.65, 1.25, 0.7, "rgba(255,145,165,0.38)");
     }
 
     // 髪（前髪とサイドの毛束／後ろ向きは全体）
@@ -7102,21 +7094,21 @@
     } else {
       var hx = side ? x + 0.4 : x;
       ctx.beginPath();
-      ctx.moveTo(hx - 6.6, y + 9.5);
-      ctx.bezierCurveTo(hx - 7.3, y + 1.4, hx - 4.1, y - 1.9, hx, y - 1.9);
-      ctx.bezierCurveTo(hx + 4.1, y - 1.9, hx + 7.3, y + 1.4, hx + 6.6, y + 9.5);
-      ctx.quadraticCurveTo(hx + 5.9, y + 6.6, hx + 5.7, y + 4);
-      // センター分けの細い前髪（毛先が尖り、額がのぞく）
+      ctx.moveTo(hx - 6.9, y + 9.5);
+      ctx.bezierCurveTo(hx - 7.6, y + 1.4, hx - 4.3, y - 2, hx, y - 2);
+      ctx.bezierCurveTo(hx + 4.3, y - 2, hx + 7.6, y + 1.4, hx + 6.9, y + 9.5);
+      ctx.quadraticCurveTo(hx + 6.2, y + 6.8, hx + 6, y + 4.2);
+      // ふんわり丸い前髪（毛先は小さな山形、細い眉が下に覗く）
       var fringe = side
-        ? [[5.3, 3.5, 4.6, 4.5], [3.4, 2.9, 2.2, 3.9], [0.8, 2.6, -0.6, 3.6],
-           [-2.2, 2.7, -3.8, 4.2], [-5, 3.4, -5.7, 4]]
-        : [[5.1, 3.4, 4.5, 4.7], [3.6, 2.75, 2.7, 4.15], [1.85, 2.5, 1, 3.8],
-           [0.45, 2.25, 0, 2.65], [-0.45, 2.25, -1, 3.8], [-1.85, 2.5, -2.7, 4.15],
-           [-3.6, 2.75, -4.5, 4.7], [-5.1, 3.4, -5.7, 4]];
+        ? [[5.6, 3.8, 4.8, 4.7], [3.6, 3.4, 2.4, 4.35], [1, 3.2, -0.4, 4.1],
+           [-2, 3.2, -3.6, 4.5], [-5.2, 3.8, -6, 4.3]]
+        : [[5.4, 3.6, 4.7, 4.65], [3.8, 3.2, 2.9, 4.4], [1.9, 3, 1, 4.15],
+           [0.5, 2.9, 0, 3.95], [-0.5, 2.9, -1, 4.15], [-1.9, 3, -2.9, 4.4],
+           [-3.8, 3.2, -4.7, 4.65], [-5.4, 3.6, -6, 4.3]];
       fringe.forEach(function (f) {
         ctx.quadraticCurveTo(hx + f[0], y + f[1], hx + f[2], y + f[3]);
       });
-      ctx.quadraticCurveTo(hx - 5.9, y + 6.6, hx - 6.6, y + 9.5);
+      ctx.quadraticCurveTo(hx - 6.2, y + 6.8, hx - 6.9, y + 9.5);
       ctx.closePath();
       ctx.fillStyle = hairG; ctx.fill();
       ctx.strokeStyle = OUT; ctx.lineWidth = 0.8; ctx.stroke();
@@ -7124,16 +7116,16 @@
       [-1, 1].forEach(function (sign) {
         if (side && sign > 0) return;
         ctx.beginPath();
-        ctx.moveTo(hx + sign * 5.3, y + 2.8);
-        ctx.quadraticCurveTo(hx + sign * 6.9, y + 8.5, hx + sign * 5.85, y + 14.6);
-        ctx.quadraticCurveTo(hx + sign * 4.75, y + 9.5, hx + sign * 4.5, y + 4.2);
+        ctx.moveTo(hx + sign * 5.6, y + 2.8);
+        ctx.quadraticCurveTo(hx + sign * 7.1, y + 8.5, hx + sign * 6, y + 14);
+        ctx.quadraticCurveTo(hx + sign * 4.9, y + 9.5, hx + sign * 4.7, y + 4.2);
         ctx.closePath();
         ctx.fillStyle = hairG; ctx.fill();
         ctx.strokeStyle = OUT; ctx.lineWidth = 0.65; ctx.stroke();
         ctx.strokeStyle = "rgba(120,140,200,0.5)"; ctx.lineWidth = 0.6;
         ctx.beginPath();
-        ctx.moveTo(hx + sign * 5.5, y + 4.6);
-        ctx.quadraticCurveTo(hx + sign * 6.1, y + 9.5, hx + sign * 5.8, y + 13.6);
+        ctx.moveTo(hx + sign * 5.8, y + 4.6);
+        ctx.quadraticCurveTo(hx + sign * 6.3, y + 9.5, hx + sign * 5.95, y + 13.1);
         ctx.stroke();
       });
     }
@@ -7144,8 +7136,8 @@
     ctx.stroke();
     ctx.strokeStyle = "rgba(223,232,251,0.85)"; ctx.lineWidth = 0.8;
     ctx.beginPath();
-    ctx.moveTo(x + 0.3, y - 1.8);
-    ctx.quadraticCurveTo(x + 1.8, y - 3.7, x + 3.2, y - 2.9 + Math.sin(t / 480) * 0.35);
+    ctx.moveTo(x + 0.2, y - 1.9);
+    ctx.quadraticCurveTo(x + 2, y - 4.3, x + 3.7, y - 3.1 + Math.sin(t / 480) * 0.35);
     ctx.stroke();
 
     // 襟と胸のリボン（正面のみ）
@@ -7153,9 +7145,9 @@
       ctx.fillStyle = cfg.collar;
       ctx.beginPath();
       ctx.moveTo(x - 3.6, y + 9.7);
-      ctx.quadraticCurveTo(x, y + 11.6, x + 3.6, y + 9.7);
-      ctx.quadraticCurveTo(x + 1.8, y + 12.3, x, y + 11.2);
-      ctx.quadraticCurveTo(x - 1.8, y + 12.3, x - 3.6, y + 9.7);
+      ctx.quadraticCurveTo(x, y + 11.1, x + 3.6, y + 9.7);
+      ctx.quadraticCurveTo(x + 1.8, y + 11.7, x, y + 10.8);
+      ctx.quadraticCurveTo(x - 1.8, y + 11.7, x - 3.6, y + 9.7);
       ctx.closePath(); ctx.fill();
       ctx.strokeStyle = "rgba(140,160,200,0.55)"; ctx.lineWidth = 0.6; ctx.stroke();
     }
@@ -7179,7 +7171,7 @@
 
     // ツインテールのリボン（案によって大きさ・色・飾りが変わる）
     function tailRibbon(sign) {
-      var bx = x + sign * 6.6, by = y + 2.2;
+      var bx = x + sign * 6.9, by = y + 2.5;
       var rs = cfg.ribbonScale || 1;
       ctx.save();
       ctx.translate(bx, by);
@@ -7189,11 +7181,17 @@
       ribG.addColorStop(0, cfg.ribbon[0]); ribG.addColorStop(1, cfg.ribbon[1]);
       [-1, 1].forEach(function (s2) {
         ctx.save();
-        ctx.translate(bx + s2 * 2, by);
-        ctx.rotate(s2 * 0.55 + sign * 0.15);
-        ell(0, 0, 2.3, 1.35, ribG);
+        ctx.translate(bx + s2 * 2.1, by);
+        ctx.rotate(s2 * 0.5 + sign * 0.15);
+        ell(0, 0, 2.5, 1.6, ribG);
         ctx.strokeStyle = cfg.ribbonLine; ctx.lineWidth = 0.6;
-        ctx.beginPath(); ctx.ellipse(0, 0, 2.3, 1.35, 0, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.ellipse(0, 0, 2.5, 1.6, 0, 0, Math.PI * 2); ctx.stroke();
+        // リボンの折り目
+        ctx.strokeStyle = "rgba(210,95,140,0.5)"; ctx.lineWidth = 0.55;
+        ctx.beginPath();
+        ctx.moveTo(-s2 * 2.1, 0.5);
+        ctx.quadraticCurveTo(0, -0.35, s2 * 1.7, -0.55);
+        ctx.stroke();
         ctx.restore();
       });
       // リボンの垂れ
@@ -7207,8 +7205,8 @@
         ctx.lineTo(bx - 0.5, by + 4.4);
         ctx.closePath(); ctx.fill();
       }
-      ell(bx, by, 1.15, 1.15, cfg.ribbon[2]);
-      ell(bx - 0.35, by - 0.35, 0.42, 0.42, cfg.ribbon[3]);
+      ell(bx, by, 1.3, 1.3, cfg.ribbon[2]);
+      ell(bx - 0.4, by - 0.4, 0.48, 0.48, cfg.ribbon[3]);
       ctx.restore();
       // 髪飾り（白い花／金の月）
       if (cfg.ornament === "flower") {
