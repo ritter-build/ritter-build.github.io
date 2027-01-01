@@ -1,10 +1,13 @@
 <!DOCTYPE html>
+<!-- チルルの魔法試験.html -->
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <link rel="icon" href="data:,">
 <title>チルルの魔法試験</title>
+<meta name="application-name" content="チルルの魔法試験">
+<meta property="og:title" content="チルルの魔法試験">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
   html,body { width:100%; height:100%; overflow:hidden; background:#0b1020; }
@@ -727,7 +730,7 @@
   <div id="progress"><span></span><span></span><span></span><span></span><span></span></div>
 </div>
 
-<div id="camHint" class="plate">ドラッグ：カメラ回転<br>WASD / 矢印キー：移動　E：調べる　F：炎　G：風　H：水　J：土　K：空　R：鏡</div>
+<div id="camHint" class="plate">ドラッグ：カメラを回す<br>WASD / 矢印キー：移動　E：調べる　F：炎　G：風　H：水　J：土　K：空　R：鏡</div>
 <div id="inventory" class="plate"></div>
 
 <div id="message" class="plate">
@@ -736,7 +739,7 @@
 </div>
 
 <div id="fallTimer" class="plate" aria-live="polite">
-  <div class="fallLabel">空の魔法まで</div>
+  <div class="fallLabel">落ちるまで</div>
   <div class="fallCount" id="fallCount">5</div>
   <div class="fallSub">「空」ボタン（Kキー）を押して！</div>
 </div>
@@ -758,23 +761,23 @@
   </div>
   <div class="titleHead">
     <h1>チルルの魔法試験</h1>
-    <p class="titleStory">ここは魔法学校の中の不思議な空間。<br>課題の魔法を習得するため、チルルは数々の謎に迫る。</p>
+    <p class="titleStory">ここは魔法学院の中の不思議な空間。<br>課題の魔法を習得するため、チルルは数々の謎に挑む。</p>
   </div>
   <div class="titleFoot">
     <button class="bigBtn" id="startBtn" type="button">はじめる</button>
-    <div class="titleHowto">左スティック / WASD：移動　ドラッグ：カメラ　E：調べる　F：炎　G：風　H：水　J：土　K：空　R：鏡</div>
+    <div class="titleHowto">左スティック / WASD：移動　ドラッグ：カメラを回す　E：調べる　F：炎　G：風　H：水　J：土　K：空　R：鏡</div>
   </div>
 </div>
 
-<div class="overlay hidden" id="openingOverlay" role="dialog" aria-label="オープニング：魔法学校学園長の言葉">
+<div class="overlay hidden" id="openingOverlay" role="dialog" aria-label="オープニング：魔法学院の学園長の言葉">
   <img class="titleBackdrop" src="assets/opening-principal.webp" alt="">
   <div class="artFrame">
-    <img class="openingArt" src="assets/opening-principal.webp" alt="魔法学校の大広間で、学園長から試験の言葉を受けるチルル">
+    <img class="openingArt" src="assets/opening-principal.webp" alt="魔法学院の大広間で、学園長から試験の言葉を受けるチルル">
     <div class="openingShade"></div>
   </div>
   <button id="openingSkipBtn" type="button">スキップ</button>
   <div class="openingDialogue" id="openingDialogue">
-    <span class="openingWho">魔法学校学園長</span>
+    <span class="openingWho">魔法学院の学園長</span>
     <p class="openingText" id="openingText" aria-live="polite"></p>
     <div class="openingFoot">
       <div class="openingDots" id="openingDots"><span></span><span></span></div>
@@ -790,7 +793,7 @@
     <div class="openingShade"></div>
   </div>
   <div class="openingDialogue" id="endingDialogue">
-    <span class="openingWho" id="endingWho">魔法学校学園長</span>
+    <span class="openingWho" id="endingWho">魔法学院の学園長</span>
     <p class="openingText" id="endingText" aria-live="polite"></p>
     <div class="openingFoot">
       <div class="openingDots" id="endingDots"><span></span><span></span><span></span></div>
@@ -803,7 +806,7 @@
   <div class="card">
     <div class="moon">✦ ☾ ✦</div>
     <h1 id="clearTitle">扉が開いた！</h1>
-    <p id="clearText">月の光が差し込む向こうへ、チルルは一歩を踏み出した。<br>次の部屋は、どんな謎が待っているだろう。</p>
+    <p id="clearText">月の光が差し込む先へ、チルルは一歩を踏み出した。<br>次の部屋では、どんな謎が待っているのだろう。</p>
     <button class="bigBtn" id="againBtn" type="button">もう一度遊ぶ</button>
   </div>
 </div>
@@ -811,20 +814,20 @@
 <div class="overlay hidden" id="bookOverlay" role="dialog" aria-label="炎の魔法陣の本">
   <div class="bookPage">
     <h2 id="bookTitle">炎の魔法陣</h2>
-    <div class="bookSub" id="bookSub">— 火 の 章 —</div>
+    <div class="bookSub" id="bookSub">— 炎の章 —</div>
     <canvas id="bookCanvas" width="600" height="600"></canvas>
-    <p id="bookText">炎の魔法は、魔法陣を<b>自分の指で描いて</b>こそ宿る。<br>
+    <p id="bookText">炎の魔法は、魔法陣を<b>自分の指で描く</b>ことで、初めて宿る。<br>
     描き方は二つ。<b>① 外の円をぐるっと一周</b>なぞること。<br>
-    <b>② 中の火の紋章を、左下から一筆で</b>描くこと。<br>
-    三つの炎の舌を描いて、下の弧で閉じるまで途切れさせない。<br>
-    陣が完成すれば、中心に炎が灯り、魔法を覚えられる。</p>
+    <b>② 中の炎の紋章を、左下から一筆で</b>描くこと。<br>
+    三つに分かれた炎の形を描き、下の弧で閉じるまで線を途切れさせない。<br>
+    魔法陣が完成すれば、中心に炎が灯り、魔法を覚えられる。</p>
     <button class="bookBtn" id="bookCloseBtn" type="button">本を閉じる</button>
   </div>
 </div>
 
 <div id="drawCmd" class="plate" role="dialog" aria-label="魔法陣を描くコマンド">
   <div class="cmdTitle" id="drawCmdTitle">炎の魔法陣</div>
-  <div class="cmdSub" id="drawCmdSub">本で見た魔法陣と同じだね。<br>指でなぞって、陣を描いてみよう。</div>
+  <div class="cmdSub" id="drawCmdSub">本で見た魔法陣と同じだね。<br>指でなぞって、魔法陣を描いてみよう。</div>
   <div class="cmdRow">
     <button class="cmdBtn main" id="drawStartBtn" type="button">✦ 魔法陣を描く</button>
     <button class="cmdBtn sub" id="drawCmdCancelBtn" type="button">やめておく</button>
@@ -846,7 +849,7 @@
 <div class="overlay hidden" id="clockOverlay" role="dialog" aria-label="古い時計">
   <div class="clockCard">
     <h2>古い時計</h2>
-    <div id="clockHint">文字盤の下に刻まれてる……「不吉な時間に開く」。<br>何時何分だろう。針を合わせてみよう。</div>
+    <div id="clockHint">文字盤の下に刻まれている……「不吉な時間に開く」。<br>何時何分だろう。針を合わせてみよう。</div>
     <canvas id="clockCanvas" width="600" height="600"></canvas>
     <div id="clockReadout">10時40分</div>
     <div class="clockRow">
@@ -870,10 +873,10 @@
 var errBox = document.getElementById('errBox');
 window.addEventListener('error', function(e){
   errBox.style.display = 'block';
-  errBox.textContent = 'エラー: ' + (e.message || e.type);
+  errBox.textContent = 'エラー：' + (e.message || e.type);
 });
 
-/* チルルの魔法試験 — 魔法学校の不思議な空間で課題の魔法を習得する3D謎解き
+/* チルルの魔法試験 — 魔法学院の不思議な空間で課題の魔法を習得する3D謎解き
    左スティック/WASDで歩く、ドラッグでカメラ、調べるで謎解き
    謎: 石板「始まりは燈火、風は大地を舞い上げ、空は風を包み、
    火は水に消え、水は大地に沈む」から導く 火→水→地→風→空 の
@@ -881,7 +884,7 @@ window.addEventListener('error', function(e){
    紋章の形と色だけで見分ける。
    炎の魔法を覚えても、杖がなければ魔法は実行できない
    （蜘蛛の巣も払えない）。ステージ2で入って左側の本棚を
-   調べると「魔法使いの宴は不吉な時間3時15分に始まる」を
+   調べると「魔法使いの宴は、不吉な時間である3時15分に始まる」を
    見つける。時計は入り口側の壁、入って右側——振り向かないと
    見えない場所にあり、3時15分に合わせると開いて魔法の杖が
    手に入る。杖で炎を出し、蜘蛛の巣を燃やす。ステージ2の
@@ -906,7 +909,7 @@ window.addEventListener('error', function(e){
    ステージ5「湯気の泉」は松明の間と鏡の館の間に差し込んだ。
    入ると湯気で前が見えず、風の魔法で湯気を払うと奥に沸騰
    した泉、手前に水瓶が現れる。沸騰した泉は渡れない。水瓶を
-   覗くと水の精霊が横にへたばって出てきて、話しかけると
+   覗くと水の精霊が横でぐったりして出てきて、話しかけると
    「いきなり泉が熱くなってかなわん！　魔法陣を出してやる
    から、何とかしろ！」と怒り、魔法陣が現れる。もう一度
    水瓶を調べると紋章が中から浮き上がってくる。その形を
@@ -958,14 +961,14 @@ window.addEventListener('error', function(e){
    崖の先へ進める。崖の先に着くと崖が崩れて落とされてしまう。
    5秒以内に空の魔法を使うと、ほうきに乗って浮かぶ（空の魔法の
    使い道はこれだった）。浮かぶと丸い穴の中に魔法学院の建物の
-   外観（assets/academy-exterior.webp）が写っていて、その中に
+   外観（assets/academy-exterior.webp）が映っていて、その中に
    入るとクリア。エンディングはイラストで学園長が褒めてくれて、
    最後に卒業証書を渡してくれる。クリア後はタイトル画面に戻る。
    サウンドは各ステージ専用に作った生成BGM＋部屋の環境音
    （書庫の暖炉、回廊の風、泉の水滴、星空のきらめき、崖の
    鳥の声など）が部屋ごとに切り替わる。タイトルとエンディング
    にも専用の曲がある。
-   オープニング: タイトルで「はじめる」を押すと、魔法学校の
+   オープニング: タイトルで「はじめる」を押すと、魔法学院の
    大広間のイラスト（assets/opening-principal.webp）で学園長が
    「魔法を扱うには技術と応用、知恵と勇気が必要です。見事魔法を
    習得し、試験をクリアするのです。」と二行で告げ、タップで
@@ -6370,7 +6373,7 @@ runner9.receiveShadow = true; room.add(runner9);
   edge.castShadow = false;
 });
 makeTabletAt(2.25, L9z(4.65), -0.12, makeHintTabletTex(['炎', '風', '鏡'],
-  ['氷は炎に溶け', '火は風に運ばれ', '光は鏡に導かれる'], '— 複合の祭壇 —'));
+  ['氷は炎に溶け', '炎は風に運ばれ', '光は鏡に導かれる'], '— 複合の祭壇 —'));
 pillarAt(-5.8, L9z(3.6), R9.h); pillarAt(5.8, L9z(3.6), R9.h);
 pillarAt(-5.8, L9z(-0.9), R9.h); pillarAt(5.8, L9z(-0.9), R9.h);
 pillarAt(-5.8, L9z(-4.4), R9.h); pillarAt(5.8, L9z(-4.4), R9.h);
@@ -7813,13 +7816,13 @@ function updateObjective(){
       setObjective('魔法学院へ飛ぼう', '丸い穴の中の魔法学院へ、ほうきで飛び込もう');
     } else if (state.falling){
       renderProgress(5, 4);
-      setObjective('落ちてる！', '5秒以内に「空」ボタン（Kキー）！');
+      setObjective('崖が崩れた！', '5秒以内に「空」ボタン（Kキー）を押そう');
     } else if (state.enteredCliff){
       renderProgress(5, 3 + (state.cliffRockMoved ? 1 : 0));
       if (!state.cliffRockMoved)
         setObjective('崖っぷち', '大きな岩が道を塞いでる。ゴーレムでどかそう');
       else
-        setObjective('崖の先へ', '行き止まりの崖っぷち。先へ進んでみよう');
+        setObjective('崖の先へ', 'ここは行き止まりの崖っぷち。先へ進んでみよう');
     } else if (state.hasBroom){
       renderProgress(5, 3);
       if (state.moonExitOpen >= 1)
@@ -7835,7 +7838,7 @@ function updateObjective(){
       setObjective('光を宝石へ届けよう', '月明かりの輪の中で鏡を使おう');
     } else if (state.stage9 === 1){
       renderProgress(3, 1);
-      setObjective('火を運ぼう', '火鉢に火をつけて、風で遠くの燭台へ飛ばそう');
+      setObjective('火を運ぼう', '火鉢に火をつけて、風で遠くの燭台へ運ぼう');
     } else {
       renderProgress(3, 0);
       setObjective('複合の祭壇', 'まず氷の壁を炎の魔法で溶かそう');
@@ -7847,27 +7850,27 @@ function updateObjective(){
       (state.sunCrestSet ? 1 : 0) + (state.seenSkySigil ? 1 : 0) +
       (state.hasSky ? 1 : 0));
     if (state.door7Opening || state.door7Open >= 1)
-      setObjective('扉が開いた！', '北の扉の先、鏡の館へ進もう');
+      setObjective('扉が開いた！', '北の扉の先は鏡の館。進もう');
     else if (!state.crystalAppeared)
       setObjective('星空の間', (state.moonCrestSet || state.sunCrestSet)
-        ? '像のくぼみが、あと一つ残ってる'
-        : '部屋全体が星空みたい。真ん中の台座は空っぽで、奥に大きな像がある');
+        ? 'あと一つのくぼみが残っている'
+        : '部屋全体が星空のよう。中央の台座には何もなく、奥に大きな像がある');
     else if (!state.seenSkySigil)
-      setObjective('星空の間', '中央に星の水晶が現れた。中に満天の星空が浮かんでる');
+      setObjective('星空の間', '中央に星の水晶が現れた。中に満天の星空が浮かんでいる');
     else if (!state.hasSky)
-      setObjective('空の魔法陣を描こう', '水晶を調べて、水晶で見た陣を指で描こう');
+      setObjective('空の魔法陣を描こう', '水晶を調べて、見た魔法陣を指で描こう');
     else
-      setObjective('星空の間', '空の魔法を覚えたね');
+      setObjective('星空の間', '空の魔法を覚えた。北の扉へ進もう');
   } else if (state.currentRoom === 8){
     renderProgress(8, state.anomalyCount + (state.beam8Done ? 1 : 0));
     if (state.beam8Done)
-      setObjective('扉が開いた！', '北の扉の先、複合の祭壇へ進もう');
+      setObjective('扉が開いた！', '北の扉の先は複合の祭壇。進もう');
     else if (state.hasMirror)
       setObjective('月光を反射しよう', '月明かりの輪の中で鏡を使って、紋章へ光を届けよう');
     else if (state.anomalyCount >= 7)
       setObjective('封印が解けた！', '北の宝箱を開けてみよう');
     else
-      setObjective('鏡の館', '左右を見比べて異変を ' + state.anomalyCount + ' / 7 見つけよう');
+      setObjective('鏡の館', '左右を見比べて、異変を ' + state.anomalyCount + ' / 7 見つけよう');
   } else if (state.currentRoom === 6){
     /* no hints in the mound room either: the objective only
        describes what she can already see */
@@ -7876,17 +7879,17 @@ function updateObjective(){
       ((state.seenEarthSigil || state.earthWaterCount >= 3) ? 1 : 0) +
       (state.hasEarth ? 1 : 0));
     if (!state.metEarthSpirit)
-      setObjective('盛土の間', '綺麗な盛土がある');
+      setObjective('盛土の間', 'きれいな盛土がある');
     else if (!state.earthCalm)
       setObjective('盛土の間', '土の精霊が怒っている');
     else if (!state.seenEarthSigil && state.earthWaterCount < 3 && !state.hasEarth)
-      setObjective('盛土の間', '魔法陣が現れた');
+      setObjective('盛土の間', '土の魔法陣が現れた');
     else if (!state.hasEarth)
-      setObjective('土の魔法陣を描こう', '魔法陣を調べて、見た陣を指で描こう');
+      setObjective('土の魔法陣を描こう', '魔法陣を調べて、見た魔法陣を指で描こう');
     else if (!state.stoneMoved)
       setObjective('盛土の間', '松明の間へ戻って、東の扉の巨石をゴーレムで動かそう');
     else
-      setObjective('盛土の間', '土の魔法を覚えたね');
+      setObjective('盛土の間', '土の魔法を覚えた');
   } else if (state.currentRoom === 5){
     /* the spring room keeps its clues in the room itself: the
        objective only describes what she can already see */
@@ -7894,76 +7897,76 @@ function updateObjective(){
       (state.talkedWaterSpirit ? 1 : 0) + (state.hasWater ? 1 : 0) +
       (state.springCalm ? 1 : 0) + (state.door5Open >= 1 ? 1 : 0));
     if (state.door5Opening || state.door5Open >= 1)
-      setObjective('扉が開いた！', '北の扉の先、盛土の間へ進もう');
+      setObjective('扉が開いた！', '北の扉の先は盛土の間。進もう');
     else if (!state.steamCleared)
       setObjective('湯気の泉', '湯気で前が見えない');
     else if (!state.metWaterSpirit)
-      setObjective('湯気の泉', '奥は沸騰した泉で、先へ進めない');
+      setObjective('湯気の泉', '奥では泉が沸騰していて、先へ進めない');
     else if (!state.talkedWaterSpirit)
-      setObjective('湯気の泉', '水の精霊がへたばっている');
+      setObjective('湯気の泉', '水の精霊がぐったりしている');
     else if (!state.seenWaterSigil && !state.hasWater)
-      setObjective('湯気の泉', '魔法陣が現れた');
+      setObjective('湯気の泉', '水の魔法陣が現れた');
     else if (!state.hasWater)
-      setObjective('水の魔法陣を描こう', '魔法陣を調べて、見た陣を指で描こう');
+      setObjective('水の魔法陣を描こう', '魔法陣を調べて、見た魔法陣を指で描こう');
     else if (!state.springCalm)
       setObjective('湯気の泉', '北の扉は閉ざされている');
     else
-      setObjective('湯気の泉', '泉が静かになった');
+      setObjective('湯気の泉', '泉が静かになった。渡ってみよう');
   } else if (state.currentRoom === 4){
     /* no hints in the torch room: the objective only names the
        room and the closed door, never the way through */
     renderProgress(1, state.torchLit ? 1 : 0);
     if (state.stoneMoved)
-      setObjective('扉が開いた！', '東の扉の先、星空の間へ進もう');
+      setObjective('扉が開いた！', '東の扉の先は星空の間。進もう');
     else if (state.hasEarth)
-      setObjective('松明の間', '大きな巨石が東の扉を塞いでいる');
+      setObjective('松明の間', '巨石が東の扉を塞いでいる');
     else if (state.hasWater && state.torchLit && !state.springCalm)
       setObjective('松明の間', '大きな松明が燃えている');
     else if (state.door4Opening || state.door4Open >= 1)
-      setObjective('扉が開いた！', '北の扉の先、湯気の泉へ進もう');
+      setObjective('扉が開いた！', '北の扉の先は湯気の泉。進もう');
     else
       setObjective('松明の間', '北の扉は閉ざされている');
   } else if (state.currentRoom === 3){
     renderProgress(3, room3DoneCount());
     if (state.door3Opening || state.door3Open >= 1)
-      setObjective('扉が開いた！', '北の扉の先、松明の間へ進もう');
+      setObjective('扉が開いた！', '北の扉の先は松明の間。進もう');
     else if (!state.metWindFairy)
-      setObjective('風の回廊', '魔法陣がないね。左隅のつむじ風を調べてみよう');
+      setObjective('風の回廊', '魔法陣が見当たらない。左隅のつむじ風を調べてみよう');
     else if (!state.seenWindSigil)
-      setObjective('風車の形を見よう', 'ステージ1へ戻って、風の台座の横の風車を調べよう');
+      setObjective('風車の形を見よう', '最初の部屋へ戻って、渦の台座の横の風車を調べよう');
     else if (!state.hasWind)
-      setObjective('風の魔法陣を描こう', '中央の魔法陣を調べて、風車で見た陣を指で描こう');
+      setObjective('風の魔法陣を描こう', '中央の魔法陣を調べて、風車で見た魔法陣を指で描こう');
     else if (!state.fogCleared)
       setObjective('霧を払おう', '霧の壁に向かって竜巻を起こしてみよう');
     else
-      setObjective('三つの仕掛け', '仕掛け ' + room3DoneCount() + ' / 3　届かない燭台と、軽い箱のスイッチ');
+      setObjective('三つの仕掛け', '仕掛け ' + room3DoneCount() + ' / 3　霧・届かない燭台・軽い木箱のスイッチ');
   } else if (state.currentRoom === 2){
     renderProgress(4, state.candlesLit);
     if (!state.hasFire && !state.seenFireBook)
-      setObjective('炎の書庫', '魔法陣の描き方が分からない。');
+      setObjective('炎の書庫', '魔法陣の描き方が分からない');
     else if (!state.hasFire)
-      setObjective('炎の書庫', '中央の魔法陣を調べて、本で見た陣を指で描こう');
+      setObjective('炎の書庫', '中央の魔法陣を調べて、本で見た魔法陣を指で描こう');
     else if (!state.hasWand)
       /* no hint past this line: where the wand clue lives is
          for the player to find by looking around */
-      setObjective('炎の書庫', '杖がないと魔法が出せないよ');
+      setObjective('炎の書庫', '杖がないと炎の魔法が使えない');
     else if (state.candlesLit < 4)
       setObjective('燭台に火をともそう',
-        '炎の魔法で燭台 ' + state.candlesLit + ' / 4　本棚の陰も探してみて');
+        '火をともした燭台 ' + state.candlesLit + ' / 4　本棚の陰も探してみよう');
     else
-      setObjective('扉が開いた！', '北の扉の先、風の回廊へ進もう');
+      setObjective('扉が開いた！', '北の扉の先は風の回廊。進もう');
   } else {
     renderProgress(5, state.progress);
     if (state.metWindFairy && !state.seenWindSigil && !state.hasWind)
-      setObjective('風車の形を見よう', '風の台座の横に現れた風車を調べてみよう');
+      setObjective('風車の形を見よう', '渦の台座の横に現れた風車を調べてみよう');
     else if (state.seenWindSigil && !state.hasWind)
-      setObjective('ステージ3へ戻ろう', '風の魔法陣の形は覚えたね。北の扉の先へ進もう');
+      setObjective('風の回廊へ戻ろう', '風の魔法陣の形は覚えた。北の扉の先へ進もう');
     else if (state.progress >= 5)
       setObjective('扉が開いた！', state.seenFireBook
-        ? '北の扉の先、炎の書庫へ進もう'
-        : '北の扉の先、炎の書庫へ。本棚の本も見ておこう');
+        ? '北の扉の先は炎の書庫。進もう'
+        : '北の扉の先は炎の書庫。本棚の本も見ておこう');
     else if (state.progress > 0)
-      setObjective('扉の謎を解こう', '台座の光 ' + state.progress + ' / 5　石板の言葉を思い出して');
+      setObjective('扉の謎を解こう', '灯った台座の光 ' + state.progress + ' / 5　石板の言葉を思い出そう');
     else
       setObjective('扉の謎を解こう', '部屋の中を調べて、北の扉を開ける手がかりを探そう');
   }
@@ -8053,7 +8056,7 @@ var interactables = [
   /* room 7: the starry room */
   { x: crystalPos7.x, z: crystalPos7.z, r: 2.9, label: '星の水晶', kind: 'starCrystal7',
     when: function(){ return state.crystalAppeared; } },
-  { x: crystalPos7.x, z: crystalPos7.z, r: 2.6, label: '空の台座', kind: 'pedestal7',
+  { x: crystalPos7.x, z: crystalPos7.z, r: 2.6, label: '中央の台座', kind: 'pedestal7',
     when: function(){ return !state.crystalAppeared; } },
   { x: statue7Pos.x, z: statue7Pos.z, r: 2.2, label: '奥の像', kind: 'statue7' },
   { x: 0, z: L7z(-R7.z) + 0.4, r: 1.8, label: '北の扉', kind: 'door7' },
@@ -8072,10 +8075,10 @@ var interactables = [
   { x: 3.35, z: L8z(5.35), r: 1.9, label: '東の旗', kind: 'bannerEast8' },
   { x: -6.15, z: L8z(-5.3), r: 1.7, label: '西の樽', kind: 'anomalyBarrel' },
   { x: 6.15, z: L8z(-5.3), r: 1.7, label: '東の樽', kind: 'barrelEast8' },
-  { x: 3.4, z: L8z(-2.6), r: 1.45, label: '東奥のランタン', kind: 'anomalyLantern' },
-  { x: -3.4, z: L8z(-2.6), r: 1.45, label: '西奥のランタン', kind: 'lantern8' },
-  { x: -3.4, z: L8z(1.6), r: 1.45, label: '西手前のランタン', kind: 'lantern8' },
-  { x: 3.4, z: L8z(1.6), r: 1.45, label: '東手前のランタン', kind: 'lantern8' },
+  { x: 3.4, z: L8z(-2.6), r: 1.45, label: '東側奥のランタン', kind: 'anomalyLantern' },
+  { x: -3.4, z: L8z(-2.6), r: 1.45, label: '西側奥のランタン', kind: 'lantern8' },
+  { x: -3.4, z: L8z(1.6), r: 1.45, label: '西側手前のランタン', kind: 'lantern8' },
+  { x: 3.4, z: L8z(1.6), r: 1.45, label: '東側手前のランタン', kind: 'lantern8' },
   { x: -6.15, z: L8z(-3.2), r: 1.7, label: '西の鏡', kind: 'sideMirror8' },
   { x: 6.15, z: L8z(-3.2), r: 1.7, label: '東の鏡', kind: 'sideMirror8' },
   { x: -6.25, z: L8z(5.25), r: 1.6, label: '西の鉢植え', kind: 'plant8' },
@@ -8117,21 +8120,21 @@ function touchPedestal(kind){
   if (kind === 'wind' && state.enteredRoom3){
     tone(660, 0.3, 'sine', 0.1); tone(990, 0.45, 'sine', 0.08, 0.14);
     burst(p.x, 1.75, p.z, p.color, 36);
-    say('風のモニュメント', !state.metWindFairy
-      ? '「風は霧を払い、火を運び、軽き箱を押す」……風の魔法の使い方だね。ステージ3の左隅のつむじ風も気になるね。'
+    say('チルル', !state.metWindFairy
+      ? '「風は霧を払い、火を運び、軽き箱を押す」……風の魔法の使い方だね。風の回廊の左隅のつむじ風も気になるね。'
       : !state.seenWindSigil
         ? '「風は霧を払い、火を運び、軽き箱を押す」……横の風車の羽根に、魔法陣の形が浮かんでるかも。'
         : !state.hasWind
-          ? '「風は霧を払い、火を運び、軽き箱を押す」……風車で見た形を、ステージ3の魔法陣で描こう。'
+          ? '「風は霧を払い、火を運び、軽き箱を押す」……風車で見た形を、風の回廊の魔法陣で描こう。'
           : '「風は霧を払い、火を運び、軽き箱を押す」……霧・燭台・スイッチ、竜巻におまかせだね。', 5.8);
     return;
   }
   if (state.doorOpening || state.doorOpen >= 1){
-    say('チルル', NAMES[kind] + 'の台座は、静かに光っている。扉はもう開いたね。');
+    say('チルル', NAMES[kind] + 'の台座は、静かに光ってるね。扉はもう開いたよ。');
     return;
   }
   if (p.active){
-    say('チルル', NAMES[kind] + 'の光は、もう灯っているよ。');
+    say('チルル', NAMES[kind] + 'の光は、もう灯ってるよ。');
     return;
   }
   if (ORDER[state.progress] === kind){
@@ -8152,7 +8155,7 @@ function touchPedestal(kind){
     } else {
       var lines = {
         fire: '火が燃え上がった！　始まりは燈火……。',
-        water: '水も灯った！　火は水に消え、水は大地に沈む……。',
+        water: '水の光も灯った！　火は水に消え、水は大地に沈む……。',
         earth: '地の光が灯った……。風は大地を舞い上げる。',
         wind: '風が舞った！　空は風を包む……。'
       };
@@ -8456,13 +8459,13 @@ function openFireBook(){
   bookOverlay.classList.remove('earth');
   bookOverlay.classList.remove('sky');
   document.getElementById('bookTitle').textContent = '炎の魔法陣';
-  document.getElementById('bookSub').textContent = '— 火 の 章 —';
+  document.getElementById('bookSub').textContent = '— 炎の章 —';
   document.getElementById('bookText').innerHTML =
-    '炎の魔法は、魔法陣を<b>自分の指で描いて</b>こそ宿る。<br>' +
+    '炎の魔法は、魔法陣を<b>自分の指で描く</b>ことで、初めて宿る。<br>' +
     '描き方は二つ。<b>① 外の円をぐるっと一周</b>なぞること。<br>' +
-    '<b>② 中の火の紋章を、左下から一筆で</b>描くこと。<br>' +
-    '三つの炎の舌を描いて、下の弧で閉じるまで途切れさせない。<br>' +
-    '陣が完成すれば、中心に炎が灯り、魔法を覚えられる。';
+    '<b>② 中の炎の紋章を、左下から一筆で</b>描くこと。<br>' +
+    '三つに分かれた炎の形を描き、下の弧で閉じるまで線を途切れさせない。<br>' +
+    '魔法陣が完成すれば、中心に炎が灯り、魔法を覚えられる。';
   var cv = document.getElementById('bookCanvas');
   drawSigil(cv.getContext('2d'), cv.width, {
     kind: 'fire', ink: '#a03c10', decor: 'rgba(160,60,16,.55)',
@@ -8486,13 +8489,13 @@ function openWindSigil(){
   bookOverlay.classList.remove('earth');
   bookOverlay.classList.remove('sky');
   document.getElementById('bookTitle').textContent = '風の魔法陣';
-  document.getElementById('bookSub').textContent = '— 風車の羽根に浮かぶ陣 —';
+  document.getElementById('bookSub').textContent = '— 風車の羽根に浮かぶ魔法陣 —';
   document.getElementById('bookText').innerHTML =
-    '風車が回るたび、羽根の上に魔法陣の形が浮かんでる。<br>' +
+    '風車が回るたび、羽根の上に魔法陣の形が浮かび上がる。<br>' +
     '描き方は二つ。<b>① 外の円をぐるっと一周</b>なぞること。<br>' +
     '<b>② 中の渦を、左下から一筆で</b>描くこと。<br>' +
-    '風が巻き上がって上を越え、中心へ渦巻いていく形だね。<br>' +
-    'ステージ3の魔法陣で描けば、風の魔法が宿るはず。';
+    '風が渦を巻きながら、中心へ向かっていく形だね。<br>' +
+    '風の回廊の魔法陣で描けば、風の魔法が宿るはず。';
   var cv = document.getElementById('bookCanvas');
   drawSigil(cv.getContext('2d'), cv.width, {
     kind: 'wind', ink: '#0f6a5a', decor: 'rgba(15,106,90,.55)',
@@ -8519,13 +8522,13 @@ function openWaterSigil(fromJar){
   bookOverlay.classList.remove('sky');
   document.getElementById('bookTitle').textContent = '水の魔法陣';
   document.getElementById('bookSub').textContent = fromJar
-    ? '— 水瓶から浮かぶ陣 —' : '— 水面に浮かぶ陣 —';
+    ? '— 水瓶の中から浮かび上がる魔法陣 —' : '— 水面に浮かぶ魔法陣 —';
   document.getElementById('bookText').innerHTML =
     (fromJar ? '水瓶の中から、紋章が浮き上がってきた。<br>'
              : '水面から、紋章が浮き上がってきた。<br>') +
     '描き方は二つ。<b>① 外の円をぐるっと一周</b>なぞること。<br>' +
     '<b>② 中の三つの波を、上の波の左端から一筆で</b>描くこと。<br>' +
-    '波が三つ重なった形だね。魔法陣で描けば、水の魔法が宿るはず。';
+    '三つの波が重なった形だね。魔法陣で描けば、水の魔法が宿るはず。';
   var cv = document.getElementById('bookCanvas');
   drawSigil(cv.getContext('2d'), cv.width, {
     kind: 'water', ink: '#14507a', decor: 'rgba(20,80,122,.55)',
@@ -8559,12 +8562,12 @@ function openEarthSigil(){
   bookOverlay.classList.remove('sky');
   bookOverlay.classList.add('earth');
   document.getElementById('bookTitle').textContent = '土の魔法陣';
-  document.getElementById('bookSub').textContent = '— 精霊が出してくれた紋章 —';
+  document.getElementById('bookSub').textContent = '— 土の精霊が出してくれた紋章 —';
   document.getElementById('bookText').innerHTML =
-    '盛土の上に、紋章が浮かんでる。<br>' +
+    '盛土の上に、紋章が浮かんでいる。<br>' +
     '描き方は二つ。<b>① 外の円をぐるっと一周</b>なぞること。<br>' +
     '<b>② 中の二つの山を、左下から一筆で</b>描くこと。<br>' +
-    '高い山を越えて谷へ下り、小さな山を越えて、下の弧で閉じる形だね。<br>' +
+    '高い山を越えて谷に下り、小さな山を越えて、下の弧で閉じる形だね。<br>' +
     '魔法陣で描けば、土の魔法が宿るはず。';
   var cv = document.getElementById('bookCanvas');
   drawSigil(cv.getContext('2d'), cv.width, {
@@ -8596,11 +8599,11 @@ function openSkySigil(){
   document.getElementById('bookTitle').textContent = '空の魔法陣';
   document.getElementById('bookSub').textContent = '— 水晶に浮かぶ星空 —';
   document.getElementById('bookText').innerHTML =
-    '水晶の中に、満天の星空が浮かんでる。<br>' +
-    '覗き込んだ先で、星々が円のようにつながって魔法陣になってるね。<br>' +
+    '水晶の中に、満天の星空が浮かんでいる。<br>' +
+    '覗き込むと、星々が円のようにつながり、魔法陣になっているね。<br>' +
     '描き方は二つ。<b>① 外の円をぐるっと一周</b>なぞること。<br>' +
     '<b>② 中の八つの星を、一筆でつないで八芒星を</b>描くこと。<br>' +
-    '星から星へ飛び移るように線を引くと、紋章が浮かび上がるはず。';
+    '星と星を結ぶように線を引くと、紋章が浮かび上がるはず。';
   var cv = document.getElementById('bookCanvas');
   drawSigil(cv.getContext('2d'), cv.width, {
     kind: 'sky', ink: '#4a34a0', decor: 'rgba(74,52,160,.55)',
@@ -8642,15 +8645,15 @@ function closeFireBook(){
   } else if (bookKind === 'wind'){
     if (bookFirstRead){
       bookFirstRead = false;
-      say('チルル', '風の魔法陣……外の円を一周して、中の渦を左下から一筆で中心へ。覚えたよ。ステージ3の魔法陣で描いてみよう！', 6);
+      say('チルル', '風の魔法陣……外の円を一周して、中の渦を左下から一筆で中心へ。覚えたよ。風の回廊の魔法陣で描いてみよう！', 6);
     } else {
       say('チルル', '円を一周、渦は左下から一筆で中心へ。うん、覚えたよ。', 4);
     }
   } else if (bookFirstRead){
     bookFirstRead = false;
-    say('チルル', '炎の魔法陣……外の円を一周して、中の火の紋章を左下から一筆で。覚えておこう。魔法陣のある場所で描けば、炎の魔法が使えるんだね。', 6);
+    say('チルル', '炎の魔法陣……外の円を一周して、中の炎の紋章を左下から一筆で。覚えておこう。魔法陣のある場所で描けば、炎の魔法が使えるんだね。', 6);
   } else {
-    say('チルル', '円を一周、火の紋章は左下から一筆で。うん、覚えたよ。', 4);
+    say('チルル', '円を一周、炎の紋章は左下から一筆で。うん、覚えたよ。', 4);
   }
 }
 document.getElementById('bookCloseBtn').addEventListener('click', closeFireBook);
@@ -8705,16 +8708,16 @@ function showDrawCommand(kind){
       : drawState.kind === 'earth' ? '土の魔法陣'
       : drawState.kind === 'sky' ? '空の魔法陣' : '炎の魔法陣';
   document.getElementById('drawCmdSub').innerHTML = isBlindDraw()
-    ? '描き方は分からないけど……<br>指でなぞって、陣を描いてみよう。'
+    ? '描き方は分からないけど……<br>指でなぞって、魔法陣を描いてみよう。'
     : drawState.kind === 'wind'
-      ? '風車で見た魔法陣と同じだね。<br>指でなぞって、陣を描いてみよう。'
+      ? '風車で見た魔法陣と同じだね。<br>指でなぞって、魔法陣を描いてみよう。'
       : drawState.kind === 'water'
-        ? '水瓶で見た魔法陣と同じだね。<br>指でなぞって、陣を描いてみよう。'
+        ? '水瓶の中で見た魔法陣と同じだね。<br>指でなぞって、魔法陣を描いてみよう。'
         : drawState.kind === 'earth'
-          ? '精霊が出してくれた紋章と同じだね。<br>指でなぞって、陣を描いてみよう。'
+          ? '土の精霊が出してくれた紋章と同じだね。<br>指でなぞって、魔法陣を描いてみよう。'
           : drawState.kind === 'sky'
-            ? '水晶の中で見た魔法陣と同じだね。<br>指でなぞって、陣を描いてみよう。'
-            : '本で見た魔法陣と同じだね。<br>指でなぞって、陣を描いてみよう。';
+            ? '水晶の中で見た魔法陣と同じだね。<br>指でなぞって、魔法陣を描いてみよう。'
+            : '本で見た魔法陣と同じだね。<br>指でなぞって、魔法陣を描いてみよう。';
   drawCmd.classList.add('show');
   tone(659, 0.35, 'sine', 0.09); tone(880, 0.45, 'sine', 0.08, 0.13);
 }
@@ -8763,11 +8766,11 @@ function openDrawRitual(){
     : drawState.kind === 'wind'
       ? '風車で見た通りに描こう。まずは外の円をぐるっと一周。'
       : drawState.kind === 'water'
-        ? '水瓶で見た通りに描こう。まずは外の円をぐるっと一周。'
+        ? '水瓶の中で見た通りに描こう。まずは外の円をぐるっと一周。'
         : drawState.kind === 'earth'
-          ? '紋章で見た通りに描こう。まずは外の円をぐるっと一周。'
+          ? '盛土の上で見た通りに描こう。まずは外の円をぐるっと一周。'
           : drawState.kind === 'sky'
-            ? '水晶で見た通りに描こう。まずは外の円をぐるっと一周。'
+            ? '水晶の中で見た通りに描こう。まずは外の円をぐるっと一周。'
             : '本で見た通りに描こう。まずは外の円をぐるっと一周。';
   drawOverlay.classList.remove('hidden');
   renderDrawCanvas();
@@ -8793,7 +8796,7 @@ function drawPhasePassed(){
             ? '円が光った！　次は中の二つの山を、左下から一筆で。'
             : drawState.kind === 'sky'
               ? '円が光った！　次は中の八つの星を、一筆でつないで八芒星にしよう。'
-              : '円が光った！　次は中の火の紋章を、左下から一筆で。';
+              : '円が光った！　次は中の炎の紋章を、左下から一筆で。';
     renderDrawCanvas();
   } else {
     drawState.done = true;
@@ -8819,10 +8822,10 @@ function evalDrawStroke(finalStroke){
   if (!finalStroke) return;
   drawState.fails++;
   if (s.lenRatio > 1.9)
-    drawHint.textContent = '線が絡まって、陣が乱れてるみたい。消して描き直そう。';
+    drawHint.textContent = '線が絡まって、魔法陣が乱れているみたい。消して描き直そう。';
   else if (drawState.kind === 'sky' && drawState.phase === 2 &&
            s.cov > 0.45 && s.tips < 8)
-    drawHint.textContent = '星はつながってきたけど、八芒星になってないみたい。八つの星すべてを通るように、足りない線をなぞり足してみて。';
+    drawHint.textContent = '星はつながってきたけど、八芒星になっていないみたい。すべての星を通るように、足りない線をなぞり足してみて。';
   else if (s.cov > 0.45)
     drawHint.textContent = drawState.phase === 1
       ? 'いい感じ。円の足りないところを、なぞり足してみて。'
@@ -8836,19 +8839,19 @@ function evalDrawStroke(finalStroke){
               ? '山らしくなってきた。足りない山や、下の弧をなぞり足してみて。'
               : drawState.kind === 'sky'
                 ? '星がつながってきた。足りない線を、なぞり足してみて。'
-                : '紋章らしくなってきた。足りない炎の舌や、下の弧をなぞり足してみて。';
+                : '紋章らしくなってきた。足りない炎の形や、下の弧をなぞり足してみて。';
   else if (drawState.fails >= 3 && drawState.phase === 2)
     drawHint.textContent = isBlindDraw()
       ? 'やっぱり描き方が分からない……どこかで調べなきゃ。'
       : drawState.kind === 'wind'
-        ? '渦の形、思い出せないかな。ステージ1の風車をもう一度見てみよう。'
+        ? '渦の形、思い出せないかな。最初の部屋の風車をもう一度見てみよう。'
         : drawState.kind === 'water'
-          ? '波の形、思い出せないかな。泉の水面をもう一度見てみよう。'
+          ? '波の形、思い出せないかな。水瓶をもう一度覗いてみよう。'
           : drawState.kind === 'earth'
             ? '山の形、思い出せないかな。盛土の上の紋章をもう一度見てみよう。'
             : drawState.kind === 'sky'
               ? '星のつなぎ方、思い出せないかな。水晶をもう一度覗いてみよう。'
-              : '火の紋章の形、思い出せないかな。月夜の部屋の本棚で、本をもう一度見てみよう。';
+              : '炎の紋章の形、思い出せないかな。最初の部屋の本棚で、本をもう一度見てみよう。';
   else if (drawState.phase === 1)
     drawHint.textContent = 'まずは外の円をぐるっと一周。点線の輪に沿ってなぞってみて。';
   else if (isBlindDraw())
@@ -8862,7 +8865,7 @@ function evalDrawStroke(finalStroke){
   else if (drawState.kind === 'sky')
     drawHint.textContent = '八つの星は一筆書きの八芒星だよ。一番上の星から、星を飛び移るように斜めにつないでいってみて。';
   else
-    drawHint.textContent = '紋章は一筆書きだよ。左下から炎の舌を三つ描いて、下の弧で閉じてみて。';
+    drawHint.textContent = '紋章は一筆書きだよ。左下から三つに分かれた炎の形を描いて、下の弧で閉じてみて。';
 }
 function drawPointFromEvent(e){
   var r = drawCanvas.getBoundingClientRect();
@@ -8912,7 +8915,7 @@ document.getElementById('drawClearBtn').addEventListener('click', function(){
   if (drawState.done) return;
   drawState.points = [];
   drawHint.textContent = drawState.phase === 1
-    ? 'まずは外の円をぐるっと一周。'
+    ? 'まずは外の円をぐるっと一周しよう。'
     : isBlindDraw()
       ? '中にも何か描くみたい……。'
       : drawState.kind === 'wind'
@@ -8923,7 +8926,7 @@ document.getElementById('drawClearBtn').addEventListener('click', function(){
             ? '中の二つの山を、左下から一筆で。'
             : drawState.kind === 'sky'
               ? '中の八つの星を、一筆でつないで。'
-              : '中の火の紋章を、左下から一筆で。';
+              : '中の炎の紋章を、左下から一筆で。';
   renderDrawCanvas();
 });
 document.getElementById('drawCancelBtn').addEventListener('click', function(){
@@ -8932,9 +8935,9 @@ document.getElementById('drawCancelBtn').addEventListener('click', function(){
   say('チルル', isBlindDraw()
     ? 'うーん、描き方が分からない……どこかで調べなきゃ。'
     : drawState.kind === 'wind'
-      ? 'うーん、もう少し思い出してから描こう。ステージ1の風車も見直せるよ。'
+      ? 'うーん、もう少し思い出してから描こう。最初の部屋の風車も見直せるよ。'
       : drawState.kind === 'water'
-        ? 'うーん、もう少し思い出してから描こう。泉の水面も見直せるよ。'
+        ? 'うーん、もう少し思い出してから描こう。水瓶も覗き直せるよ。'
         : drawState.kind === 'earth'
           ? 'うーん、もう少し思い出してから描こう。盛土の上の紋章も見直せるよ。'
           : drawState.kind === 'sky'
@@ -9004,8 +9007,8 @@ function openClock(){
   state.moveTarget = null;
   clockSolving = false;
   clockHint.innerHTML = state.foundClockClue
-    ? '「魔法使いの宴は不吉な時間3時15分に始まる」。<br>針を3時15分に合わせてみよう。'
-    : '文字盤の下に刻まれてる……「不吉な時間に開く」。<br>何時何分だろう。';
+    ? '「魔法使いの宴は、不吉な時間である3時15分に始まる」。<br>針を3時15分に合わせてみよう。'
+    : '文字盤の下に刻まれている……「不吉な時間に開く」。<br>何時何分だろう。';
   renderClockCanvas();
   clockOverlay.classList.remove('hidden');
   tone(392, 0.4, 'sine', 0.09); tone(523, 0.45, 'sine', 0.08, 0.14);
@@ -9045,7 +9048,7 @@ document.getElementById('clockCancelBtn').addEventListener('click', function(){
   if (clockSolving) return;
   closeClock();
   say('チルル', state.foundClockClue
-    ? '3時15分に合わせれば開くんだね。あとでまた触ってみよう。'
+    ? '3時15分に合わせれば開くんだね。あとでまた調べてみよう。'
     : '不吉な時間……何時何分だろう。', 4);
 });
 clockOverlay.addEventListener('pointerdown', function(e){
@@ -9061,7 +9064,7 @@ function grantWand(){
   burst(chiruru.position.x, 1.35, chiruru.position.z, 0xffd98a, 46);
   sndFanfare();
   updateObjective();
-  say('チルル', '魔法の杖を手に入れた！　これで炎の魔法が実行できるね。蜘蛛の巣も燃やせるよ。燭台に近づいて「炎」ボタン（Fキー）だよ！', 6.2);
+  say('チルル', '魔法の杖を手に入れた！　これで炎の魔法が使えるようになったね。蜘蛛の巣も燃やせるよ。燭台に近づいて、「炎」ボタン（Fキー）を押そう！', 6.2);
 }
 function lightCandle(candle){
   if (candle.lit) return;
@@ -9079,11 +9082,11 @@ function lightCandle(candle){
     door2EmblemCore.material.emissiveIntensity = 2.0;
     sndDoor();
     burst(0, 1.7, L2z(-R2.z) + 0.5, 0xffc46b, 76);
-    say('チルル', '四つの燭台がそろった！　北の扉が開いていくよ！', 5.2);
+    say('チルル', '四つの燭台すべてに火がともった！　北の扉が開いていくよ！', 5.2);
   } else if (candle.hidden){
-    say('チルル', '本棚の陰にも燭台があったんだね！　あと ' + (4 - state.candlesLit) + ' つだよ。', 4.8);
+    say('チルル', '本棚の陰にも燭台があったんだね！　あと ' + (4 - state.candlesLit) + ' つに火をともそう。', 4.8);
   } else {
-    say('チルル', '火がともった！　燭台はあと ' + (4 - state.candlesLit) + ' つ。書庫が少し明るくなったね。', 4.4);
+    say('チルル', '火がともった！　あと ' + (4 - state.candlesLit) + ' つの燭台だね。書庫が少し明るくなったね。', 4.4);
   }
 }
 /* the web only clears once fire can actually be cast: wand in
@@ -9096,7 +9099,7 @@ function clearWeb(){
   burst(-4.6, 1.35, L2z(0.1), 0xff9a4d, 52);
   sndBurn();
   updateObjective();
-  say('チルル', '炎で蜘蛛の巣が燃えて払えた！　本棚の奥に燭台が見えるよ。', 5.6);
+  say('チルル', '蜘蛛の巣が燃え尽きた！　本棚の奥に燭台が見えるよ。', 5.6);
 }
 function meltIce(){
   if (state.iceMelted) return;
@@ -9105,7 +9108,7 @@ function meltIce(){
   burst(5.8, 1.4, L2z(-3.2), 0xbfe6ff, 46);
   burst(5.8, 1.1, L2z(-3.2), 0xffffff, 30);
   sndMelt();
-  say('チルル', '氷が溶けていく……！　奥の宝箱に届きそうだね。', 4.8);
+  say('チルル', '氷が溶けていく……！　奥の宝箱まで行けそうだね。', 4.8);
 }
 function openChest2(){
   if (state.chestOpened){
@@ -9231,7 +9234,7 @@ function wandFizzle(){
   burst(chiruru.position.x + fx * 0.45, 1.2, chiruru.position.z + fz * 0.45,
     0xffb35c, 10);
   tone(520, 0.28, 'sine', 0.08, 0, 240);
-  say('チルル', '杖がないと魔法が出せないよ', 3.6);
+  say('チルル', '杖がないと魔法が出せないよ。', 3.6);
 }
 function castFire(){
   if (!state.started || state.cleared) return;
@@ -9239,7 +9242,7 @@ function castFire(){
   if (!state.hasFire){
     if (state.currentRoom === 2)
       say('チルル', state.seenFireBook
-        ? 'まだ魔法は使えないみたい。中央の魔法陣を調べて、本で見た陣を描こう。'
+        ? 'まだ魔法は使えないみたい。中央の魔法陣を調べて、本で見た魔法陣を描こう。'
         : 'まだ魔法は使えないみたい。魔法陣の描き方を、本で調べなきゃ。', 4);
     return;
   }
@@ -9280,7 +9283,7 @@ function learnWind(){
   burst(chiruru.position.x, 1.3, chiruru.position.z, 0xbff5e8, 46);
   sndFanfare();
   updateObjective();
-  say('チルル', '描けた！　風の魔法を覚えたよ！　「風」ボタン（Gキー）で竜巻を起こして、霧を払ったり、火を運んだり、軽い箱を押したりできるよ。まずは霧の壁へ！', 6.4);
+  say('チルル', '描けた！　風の魔法を覚えたよ！　「風」ボタン（Gキー）で竜巻を起こして、霧を払ったり、火を運んだり、軽い木箱を押したりできるよ。まずは霧の壁へ！', 6.4);
 }
 /* investigating the corner whirlwind: the wind fairy appears and
    makes the magic circle in the middle of the room */
@@ -9298,15 +9301,15 @@ function meetWindFairy(){
   burst(0, 0.5, L3z(3.1), 0xbff5e8, 46);
   sndWind();
   tone(880, 0.55, 'sine', 0.12, 0.15); tone(1175, 0.6, 'sine', 0.1, 0.32);
-  say('風の妖精', '魔法陣を出してあげたよ', 3.6);
+  say('風の妖精', '魔法陣を出してあげたよ。', 3.6);
   updateObjective();
 }
 function talkWindFairy(){
   tone(1047, 0.4, 'sine', 0.09); tone(1319, 0.45, 'sine', 0.07, 0.13);
   if (state.hasWind)
-    say('風の妖精', '風の魔法、使いこなしてるね。霧も火も軽い箱も、竜巻におまかせだよ。', 5);
+    say('風の妖精', '風の魔法、使いこなしてるね。霧も火も軽い木箱も、竜巻におまかせだよ。', 5);
   else
-    say('風の妖精', '魔法陣を出してあげたよ', 3.6);
+    say('風の妖精', '魔法陣を出してあげたよ。', 3.6);
   updateObjective();
 }
 function checkRoom3(){
@@ -9316,7 +9319,7 @@ function checkRoom3(){
     door3.emblemMat.emissiveIntensity = 1.7;
     sndDoor();
     burst(0, 1.7, L3z(-R3.z) + 0.5, 0x5fe0c8, 76);
-    say('チルル', '霧も燭台もスイッチもそろった！　北の扉が開いていくよ！', 5.4);
+    say('チルル', '霧を払い、燭台に火をともし、スイッチも押せた！　北の扉が開いていくよ！', 5.4);
     updateObjective();
   }
 }
@@ -9336,7 +9339,7 @@ function lightBrazier3(){
   setBrazierLit(brazier3, true);
   burst(brazier3.x, 1.35, brazier3.z, 0xffa63d, 42);
   sndLightCandle(1);
-  say('チルル', '火鉢に火がついた！　この火を、風で遠くの燭台へ運べそう。火鉢のそばで燭台を向いて「風」だよ。', 5.6);
+  say('チルル', '火鉢に火がついた！　この火を、風で遠くの燭台へ運べそう。火鉢のそばで、遠くの燭台の方を向いて「風」ボタンだよ。', 5.6);
 }
 function lightFarCandle3(){
   if (farCandle3.lit) return;
@@ -9437,8 +9440,8 @@ function castWind(){
       say('チルル', !state.metWindFairy
         ? 'まだ風の魔法は使えないみたい。左隅のつむじ風が気になるね。'
         : !state.seenWindSigil
-          ? 'まだ風の魔法は使えないみたい。ステージ1の風車で形を見てこよう。'
-          : 'まだ風の魔法は使えないみたい。中央の魔法陣を描こう。', 3.8);
+          ? 'まだ風の魔法は使えないみたい。最初の部屋の風車で形を見てこよう。'
+          : 'まだ風の魔法は使えないみたい。中央の魔法陣に紋章を描こう。', 3.8);
     return;
   }
   if (!state.hasWand){ wandFizzle(); return; }
@@ -9455,9 +9458,9 @@ function castWind(){
   if (!action){
     spawnTornado(px + fx * 1.55, pz + fz * 1.55, fx, fz, 1, 2.9);
     if (state.currentRoom === 3 && !state.fogCleared)
-      say('チルル', '霧の壁の近くで、霧を向いて竜巻を起こしてみよう。', 3.6);
+      say('チルル', '霧の壁の近くで、壁の方を向いて竜巻を起こしてみよう。', 3.6);
     if (state.currentRoom === 5 && !state.steamCleared)
-      say('チルル', '湯気の近くで、湯気を向いて竜巻を起こしてみよう。', 3.6);
+      say('チルル', '湯気の近くで、湯気の方を向いて竜巻を起こしてみよう。', 3.6);
     return;
   }
   if (action.kind === 'windmill4'){
@@ -9667,7 +9670,7 @@ function learnWater(){
   burst(chiruru.position.x, 1.3, chiruru.position.z, 0xbfe4ff, 46);
   sndFanfare();
   updateObjective();
-  say('チルル', '描けた！　水の魔法を覚えたよ！　「水」ボタン（Hキー）で、目の前に大きな水の球体を出せるよ。', 5.6);
+  say('チルル', '描けた！　水の魔法を覚えたよ！　「水」ボタン（Hキー）で、目の前に大きな水の球を出せるよ。', 5.6);
 }
 function clearSteam(){
   if (state.steamCleared) return;
@@ -9677,7 +9680,7 @@ function clearSteam(){
   burst(-3, 1.2, L5z(2.0), 0xbfe4ff, 40);
   burst(3, 1.2, L5z(2.0), 0xbfe4ff, 40);
   sndWind();
-  say('チルル', '湯気が払われていく……！　奥に沸騰した泉、手前に水瓶が見えるね。', 5.6);
+  say('チルル', '湯気が払われていく……！　奥には沸騰する泉、手前には水瓶が見えるね。', 5.6);
   updateObjective();
 }
 /* peeking into the jar: the water spirit comes out collapsed
@@ -9692,8 +9695,8 @@ function peekJar(){
   if (state.metWaterSpirit){
     tone(720, 0.3, 'sine', 0.08, 0, 420);
     say('チルル', state.springCalm
-      ? '水瓶の中に、水が静かに満ちてるね。'
-      : '水瓶の中は空っぽみたい。精霊は横でへたばってる。', 4.4);
+      ? '水瓶の中に、水が静かに満ちているね。'
+      : '水瓶の中は空っぽみたい。精霊は横でぐったりしてる。', 4.4);
     return;
   }
   state.metWaterSpirit = true;
@@ -9704,7 +9707,7 @@ function peekJar(){
   burst(spiritPos5.x, 0.7, spiritPos5.z, 0xd8f0ff, 44);
   sndSplash();
   tone(880, 0.4, 'sine', 0.09, 0.1); tone(1175, 0.45, 'sine', 0.07, 0.24);
-  say('チルル', '水瓶を覗いたら……水の精霊が横にへたばって出てきた！', 5);
+  say('チルル', '水瓶を覗いたら……水の精霊が横でぐったりして出てきた！', 5);
   updateObjective();
 }
 function talkWaterSpirit(){
@@ -9760,7 +9763,7 @@ function examineSpring(){
     return;
   }
   tone(520, 0.35, 'sine', 0.07, 0, 300);
-  say('チルル', '沸騰してて近づけない……。熱い湯気が上がってる。', 4.6);
+  say('チルル', '沸騰していて近づけない……。熱い湯気が上がってるね。', 4.6);
 }
 /* what a water cast would do right now (also lights the button):
    douse room 4's great torch while it blazes */
@@ -9814,7 +9817,7 @@ function douseTorchStep(){
     bigEntry.glowBase = state.torchDouseCount === 1 ? 0.19 : 0.13;
     coalGlowMat.emissiveIntensity = state.torchDouseCount === 1 ? 1.05 : 0.55;
     say('チルル', state.torchDouseCount === 1
-      ? '水がかかって、炎が少し弱まった……！'
+      ? '水がかかって、炎が少し弱くなった……！'
       : 'もう少し……！', 3.8);
     updateObjective();
     return;
@@ -9828,7 +9831,7 @@ function douseTorchStep(){
   torchLight.intensity = 0;
   coalGlowMat.emissiveIntensity = 0;
   syncWaterQuestVisibility();
-  say('チルル', '消えた！　泉の様子、見に行ってみよう。', 5);
+  say('チルル', '松明の火が消えた！　泉の様子を見に行ってみよう。', 5);
   updateObjective();
 }
 function castWater(){
@@ -9873,7 +9876,7 @@ function learnEarth(){
   burst(chiruru.position.x, 1.3, chiruru.position.z, 0xffd98a, 46);
   sndFanfare();
   updateObjective();
-  say('チルル', '描けた！　土の魔法を覚えたよ！　「土」ボタン（Jキー）でゴーレムを出して、もう一度使うと消えるよ。松明の間の東の扉の巨石も動かせそうだね！', 6.8);
+  say('チルル', '描けた！　土の魔法を覚えたよ！　「土」ボタン（Jキー）でゴーレムを出して、もう一度使うと消えるよ。松明の間の東の扉を塞ぐ巨石も動かせそうだね！', 6.8);
 }
 function meetEarthSpirit(){
   if (state.metEarthSpirit){ angerEarthSpirit(); return; }
@@ -9906,7 +9909,7 @@ function talkEarthSpirit(){
       ? '巨石を動かしたな。ゴーレムをよろしく頼むぞ。'
       : '俺のゴーレムは重い巨石だって押せるぞ。水をやって大きく育てろ！', 5.2);
   else if (state.seenEarthSigil || state.earthWaterCount >= 3)
-    say('土の精霊', '紋章を魔法陣で描けば、土の魔法が使えるぞ。', 5);
+    say('土の精霊', '魔法陣に紋章を描けば、土の魔法が使えるぞ。', 5);
   else
     say('土の精霊', '水、気持ちいいな。もっとかけてくれよ。', 4.6);
   updateObjective();
@@ -9950,7 +9953,7 @@ function waterEarthSpirit(){
     burst(0, 0.5, L6z(2.05), 0xffd98a, 46);
     sndEarth();
     tone(659, 0.4, 'sine', 0.09, 0.1); tone(880, 0.45, 'sine', 0.08, 0.24);
-    say('土の精霊', 'おまえいいヤツだな、俺のゴーレムを貸してやろう', 5.6);
+    say('土の精霊', 'おまえ、いいヤツだな。俺のゴーレムを貸してやろう！', 5.6);
     updateObjective();
     return;
   }
@@ -10134,7 +10137,7 @@ function openChestSun(){
   burst(chestSun.x, 1.1, chestSun.z, 0xffc46b, 58);
   burst(chestSun.x, 1.3, chestSun.z, 0xffe28a, 36);
   sndFanfare();
-  say('チルル', '太陽の紋章を手に入れた！　どこかにはめ込む場所がありそうだね。', 5.4);
+  say('チルル', '太陽の紋章を手に入れた！　はめ込む場所がどこかにありそうだね。', 5.4);
 }
 function openChest4(){
   if (chest4.opened){
@@ -10173,7 +10176,7 @@ function learnSky(){
   state.door7Opening = true;
   setTimeout(function(){ sndDoor(); }, 650);
   updateObjective();
-  say('チルル', '描けた！　空の魔法を覚えたよ！　「空」ボタン（Kキー）で使えるけど、どんな魔法かはまだ分からない……。北の扉が開いていくよ！', 6.8);
+  say('チルル', '描けた！　空の魔法を覚えたよ！　「空」ボタン（Kキー）で使えるようになったけど、どんな魔法かはまだ分からない……。北の扉が開いていくよ！', 6.8);
 }
 /* the statue at the back of the starry room: set whichever
    crests she is carrying into its moon and sun hollows; both
@@ -10192,11 +10195,11 @@ function examineStatue7(){
   if (!setMoon && !setSun){
     tone(660, 0.35, 'sine', 0.07);
     if (state.moonCrestSet)
-      say('チルル', '太陽の形のくぼみが空いてる。太陽の紋章をはめ込めそうだね。', 5);
+      say('チルル', '太陽の形のくぼみがある。太陽の紋章をはめ込めそうだね。', 5);
     else if (state.sunCrestSet)
-      say('チルル', '三日月の形のくぼみが空いてる。月影の紋章をはめ込めそうだね。', 5);
+      say('チルル', '三日月の形のくぼみがある。月影の紋章をはめ込めそうだね。', 5);
     else
-      say('チルル', '大きな像だね。胸に三日月のくぼみと、太陽のくぼみがある。何かはめ込むみたい。', 5.4);
+      say('チルル', '大きな像だね。胸に三日月のくぼみと、太陽のくぼみがある。何かをはめ込むためのくぼみみたい。', 5.4);
     return;
   }
   if (setMoon){
@@ -10240,7 +10243,7 @@ function examineCrystal(){
   }
   tone(1175, 0.45, 'sine', 0.08); tone(1568, 0.5, 'sine', 0.06, 0.14);
   burst(crystalPos7.x, 2.4, crystalPos7.z, 0xc9b8ff, 36);
-  say('チルル', '水晶の中の星空、ずっと見てられるね。星々が円のようにつながってる。', 4.8);
+  say('チルル', '水晶の中の星空、ずっと見ていられるね。星々が円のようにつながってる。', 4.8);
 }
 /* the stars that gather when sky magic is cast: a little ring
    of them orbits her, then drifts away — its true use is a
@@ -10299,7 +10302,7 @@ skyBtn.addEventListener('click', function(e){ e.preventDefault(); castSky(); });
 /* ---------- REFLECT MIRROR (room 8) ---------- */
 function anomalyFound(kind, x, y, z, line){
   if (state.anomalies[kind]){
-    say('チルル', 'ここは異変のひとつだね。あと ' +
+    say('チルル', '異変を一つ見つけたね。あと ' +
       Math.max(0, 7 - state.anomalyCount) + ' つ探そう。', 3.8);
     return;
   }
@@ -10309,7 +10312,7 @@ function anomalyFound(kind, x, y, z, line){
   burst(x, y, z, 0xffe28a, 30);
   sndChime(state.anomalyCount - 1);
   if (state.anomalyCount >= 7){
-    say('チルル', line + '　七つそろった！　宝箱の封印が解けていくよ！', 5.6);
+    say('チルル', line + '　異変が七つそろった！　宝箱の封印が解けていくよ！', 5.6);
     setTimeout(function(){ sndFanfare(); }, 350);
   } else {
     say('チルル', line + '　異変 ' + state.anomalyCount + ' / 7 だね。', 5);
@@ -10323,7 +10326,7 @@ function openChest8(){
   }
   if (state.anomalyCount < 7){
     tone(140, 0.3, 'triangle', 0.1);
-    say('チルル', '宝箱が光の膜に守られてる。部屋の異変を七つ見つけたら開きそう。左右を見比べてみよう。', 5.2);
+    say('チルル', '宝箱が光の膜に守られてるね。部屋の異変を七つ見つけたら開きそう。左右を見比べてみよう。', 5.2);
     return;
   }
   chest8.opened = true;
@@ -10374,7 +10377,7 @@ function castMirror(){
     sndBeam();
     setTimeout(function(){ sndDoor(); }, 450);
     burst(0, doorH + 0.2, L8z(-R8.z) + 0.5, 0xbfe0ff, 66);
-    say('チルル', '月光が鏡に跳ねて、紋章に当たった！　北の扉が開いていくよ！', 5.6);
+    say('チルル', '月光が鏡で跳ね返って、紋章に当たった！　北の扉が開いていくよ！', 5.6);
     updateObjective();
     return;
   }
@@ -10400,7 +10403,7 @@ function meltIce9(){
   burst(0, 1.5, L9z(1.6), 0xbfe6ff, 52);
   burst(0, 1.1, L9z(1.6), 0xffffff, 34);
   sndMelt();
-  say('チルル', '氷が溶けていく……！　第一段階クリア。次は火鉢の火を、風で遠くの燭台へ運ぼう。', 5.6);
+  say('チルル', '氷が溶けていく……！　一つ目の仕掛けを解いたね。次は火鉢の火を、風で遠くの燭台へ運ぼう。', 5.6);
   updateObjective();
 }
 function lightBrazier9(){
@@ -10408,7 +10411,7 @@ function lightBrazier9(){
   setBrazierLit(brazier9, true);
   burst(brazier9.x, 1.35, brazier9.z, 0xffa63d, 42);
   sndLightCandle(1);
-  say('チルル', '火鉢に火がついた！　そばで遠くの燭台を向いて「風」だよ。', 4.8);
+  say('チルル', '火鉢に火がついた！　火鉢のそばで、遠くの燭台の方を向いて「風」ボタンだよ。', 4.8);
 }
 function lightFarCandle9(){
   if (farCandle9.lit) return;
@@ -10416,7 +10419,7 @@ function lightFarCandle9(){
   state.stage9 = Math.max(state.stage9, 2);
   burst(farCandle9.x, 2.2, farCandle9.z, 0xffa63d, 56);
   sndLightCandle(3);
-  say('チルル', '遠くの燭台に火がともった！　第二段階クリア。最後は月明かりの輪で鏡を使って、宝石へ光を届けよう。', 6);
+  say('チルル', '遠くの燭台に火がともった！　二つ目の仕掛けも解けたね。最後は月明かりの輪の中で鏡を使って、宝石へ光を届けよう。', 6);
   updateObjective();
 }
 function awakenGem9(){
@@ -10443,7 +10446,7 @@ function openChest9(){
   }
   if (state.stage9 < 3){
     tone(140, 0.3, 'triangle', 0.1);
-    say('チルル', '宝箱が光の膜に守られてる。炎→風→鏡、三つの仕掛けを解いたら開きそう。', 5.2);
+    say('チルル', '宝箱が光の膜に守られてるね。炎→風→鏡、三つの仕掛けを解いたら開きそう。', 5.2);
     return;
   }
   chest9.opened = true;
@@ -10460,7 +10463,7 @@ function openChest9(){
   burst(chest9.x, 1.5, chest9.z, 0xb49aff, 48);
   sndFanfare();
   refreshInventory();
-  say('チルル', '宝箱の中に、魔法のほうきが入ってた！', 4.2);
+  say('チルル', '宝箱の中に、魔法のほうきが入っていた！', 4.2);
   updateObjective();
 }
 /* the broom floats out of the chest and into her right hand;
@@ -10529,7 +10532,7 @@ function startCliffCollapse(){
   burst(chiruru.position.x, 0.1, chiruru.position.z - 0.8, 0x8a7a5e, 44);
   fallShownCount = -1;
   fallTimerEl.classList.add('show');
-  say('チルル', '崖が崩れた！　落ちる……！　5秒以内に空の魔法を！', 4.8);
+  say('チルル', '崖が崩れた！　落ちる……！　5秒以内に空の魔法を使って！', 4.8);
   updateObjective();
 }
 /* sky magic in time: the broom swings under her and she floats,
@@ -10554,7 +10557,7 @@ function mountBroom(){
     chiruru.position.z, 0xffe9b8, 50);
   burst(0, CLIFF.portalY, CLIFF.portalZ + 0.6, 0xffe9b8, 80);
   sndFanfare();
-  say('チルル', '浮かんだ！　ほうきに乗ってる……！　空の魔法は、ほうきで空を翔ける魔法だったんだね。丸い穴の中に魔法学院が写ってる！', 6.4);
+  say('チルル', '浮かんだ！　ほうきに乗ってる……！　空の魔法は、ほうきで空を飛ぶ魔法だったんだね。丸い穴の中に魔法学院が映ってる！', 6.4);
   updateObjective();
 }
 /* five seconds gone: the clouds catch her and set her back on
@@ -10574,7 +10577,7 @@ function fallTimeout(){
     state.castCd = 0;
     setZonesVisible(chiruru.position.z);
     passageFadeEl.style.opacity = '0';
-    say('チルル', '雲に助けられたみたい……。崖の先でもう一度。崩れたら、5秒以内に空の魔法だね。', 5.6);
+    say('チルル', '雲に助けられたみたい……。崖の先からもう一度挑戦しよう。崩れたら、5秒以内に空の魔法を使ってね。', 5.6);
     updateObjective();
   }, 260);
 }
@@ -10607,13 +10610,13 @@ function enterAcademy(){
 }
 var ENDING_LINES = [
   'よくぞ辿り着きました、チルル。五つの魔法を習得し、技術と応用、知恵と勇気をもって試験を突破しましたね。',
-  '空の魔法は、ほうきと心をひとつにして空を翔ける魔法。崩れる崖の上で、あなたは見事に使いこなしました。',
+  '空の魔法は、ほうきと心をひとつにして空を飛ぶ魔法。崩れる崖の上で、あなたは見事に使いこなしました。',
   '卒業証書を授与します。これからは一人前の魔法使いとして、みんなを幸せにしてくださいね。'
 ];
 var endingStep = 0, endingDone = false;
 function showEndingLine(){
   document.getElementById('endingWho').textContent =
-    endingDone ? 'チルルの魔法試験' : '魔法学校学園長';
+    endingDone ? 'チルルの魔法試験' : '魔法学院の学園長';
   document.getElementById('endingText').textContent = endingDone
     ? '試験合格！　卒業証書を手に、チルルは一人前の魔法使いになった。おめでとう！'
     : ENDING_LINES[endingStep];
@@ -10678,15 +10681,15 @@ function investigate(){
       break;
     case 'table':
       tone(580, 0.25, 'sine', 0.08);
-      say('チルル', '開きっぱなしの本だ。「五つの元素がそろうとき、扉は目覚める」だって。', 4.6);
+      say('チルル', '開いたままの本だ。「五つの元素がそろうとき、扉は目覚める」だって。', 4.6);
       break;
     case 'window':
       tone(880, 0.4, 'sine', 0.08);
-      say('チルル', '大きな月が見える。ここからじゃ出られそうにないけど、綺麗だね。', 4.4);
+      say('チルル', '大きな月が見える。ここからは出られそうにないけど、きれいだね。', 4.4);
       break;
     case 'barrel':
       tone(160, 0.2, 'triangle', 0.12);
-      say('チルル', 'コンコン……空っぽみたい。隠し物はなさそう。', 3.6);
+      say('チルル', 'コンコン……空っぽみたい。何も隠れてなさそう。', 3.6);
       break;
     case 'fireCircle':
       if (!state.hasFire && !state.seenFireBook){
@@ -10710,7 +10713,7 @@ function investigate(){
         say('チルル', state.candlesLit >= 4
           ? '炎の魔法陣だね。手がぽかぽかする。北の扉は開いたよ。'
           : !state.hasWand
-            ? '杖がないと魔法が出せないよ'
+            ? '杖がないと魔法が出せないよ。'
             : '炎の魔法陣だね。手がぽかぽかする。燭台はあと ' +
               (4 - state.candlesLit) + ' つだよ。', 4.6);
       }
@@ -10720,20 +10723,20 @@ function investigate(){
         say('チルル', '燭台の火が、書庫をやさしく照らしてるね。', 3.8);
       else if (!state.hasFire)
         say('チルル', state.seenFireBook
-          ? '火の消えた燭台だ。中央の魔法陣を描いて、炎の魔法を覚えよう。'
-          : '火の消えた燭台だ。火種があれば……。魔法陣の描き方、本で調べなきゃ。', 4.8);
+          ? '火の消えた燭台だ。中央の魔法陣に紋章を描いて、炎の魔法を覚えよう。'
+          : '火の消えた燭台だ。火種があれば……。魔法陣の描き方を本で調べなきゃ。', 4.8);
       else if (!state.hasWand)
-        say('チルル', '杖がないと魔法が出せないよ', 3.6);
+        say('チルル', '杖がないと魔法が出せないよ。', 3.6);
       else
         say('チルル', '炎の魔法で火をともせそう。「炎」ボタンを押してみよう！', 4.2);
       break;
     case 'web':
       if (state.webBurned)
-        say('チルル', '払いのけた蜘蛛の巣の跡だね。本棚の奥へ入れるよ。', 3.8);
+        say('チルル', '燃えた蜘蛛の巣の跡だね。本棚の奥へ入れるよ。', 3.8);
       else if (!state.hasFire)
         say('チルル', '大きな蜘蛛の巣が本棚の間を塞いでる。奥に何かあるみたい。炎の魔法で燃やせそうだね。', 5);
       else if (!state.hasWand)
-        say('チルル', '杖がないと魔法が出せないよ', 3.6);
+        say('チルル', '杖がないと魔法が出せないよ。', 3.6);
       else
         say('チルル', '蜘蛛の巣だね。向いて「炎」ボタン（Fキー）で燃やそう！', 4.4);
       break;
@@ -10751,7 +10754,7 @@ function investigate(){
       else if (!state.hasFire)
         say('チルル', '小部屋の入り口が氷で塞がれてる。奥に宝箱が見える……！', 4.8);
       else if (!state.hasWand)
-        say('チルル', '杖がないと魔法が出せないよ', 3.6);
+        say('チルル', '杖がないと魔法が出せないよ。', 3.6);
       else
         say('チルル', '氷の壁だね。炎の魔法で溶かせば、奥の宝箱に届くよ。', 4.6);
       break;
@@ -10762,13 +10765,13 @@ function investigate(){
       if (state.door2Open >= 1) say('チルル', '開いてる！　この先は風の回廊だね。進もう。');
       else {
         tone(120, 0.25, 'triangle', 0.12);
-        say('チルル', 'びくともしない。扉の上の炎の紋が、四つの燭台とつながってるみたい。', 4.8);
+        say('チルル', 'びくともしない。扉の上の炎の紋章が、四つの燭台とつながってるみたい。', 4.8);
       }
       break;
     case 'shelf2':
       tone(520, 0.25, 'sine', 0.08);
       say('チルル', (!state.hasFire && !state.seenFireBook)
-        ? '炎の魔法の本がいっぱい。でも魔法陣の描き方の本は、月夜の部屋の本棚にあったはずだよ。'
+        ? '炎の魔法の本がいっぱい。でも、魔法陣の描き方の本は最初の部屋の本棚にあったはずだよ。'
         : (state.hasFire && !state.hasWand)
           ? '炎の魔法の本がいっぱいだね。'
           : '炎の魔法の本がいっぱい。「燭台は四つ、本棚の陰にもひとつ」だって。', 5.2);
@@ -10779,14 +10782,14 @@ function investigate(){
       state.foundClockClue = true;
       tone(587, 0.35, 'sine', 0.09); tone(880, 0.45, 'sine', 0.08, 0.14);
       say('チルル', firstClue
-        ? '本の間にメモが挟まってる……「魔法使いの宴は不吉な時間3時15分に始まる」を見つけた！'
-        : 'メモだね。「魔法使いの宴は不吉な時間3時15分に始まる」。', 5.2);
+        ? '本の間にメモが挟まってる……「魔法使いの宴は、不吉な時間である3時15分に始まる」を見つけた！'
+        : 'メモだね。「魔法使いの宴は、不吉な時間である3時15分に始まる」。', 5.2);
       updateObjective();
       break;
     }
     case 'table2':
       tone(580, 0.25, 'sine', 0.08);
-      say('チルル', '開きっぱなしの本だ。「四つの火がそろうとき、北の扉は目覚める」だって。', 4.8);
+      say('チルル', '開いたままの本だ。「四つの火がそろうとき、北の扉は目覚める」だって。', 4.8);
       break;
     case 'whirlwind3':
       meetWindFairy();
@@ -10812,14 +10815,14 @@ function investigate(){
         say('チルル', !state.metWindFairy
           ? '霧の壁が奥を隠してる。風があれば払えそう。左隅のつむじ風が気になるね。'
           : !state.seenWindSigil
-            ? '霧の壁が奥を隠してる。風の魔法の形を、ステージ1の風車で見てこよう。'
-            : '霧の壁が奥を隠してる。中央の魔法陣を描いて、風の魔法を覚えよう。', 4.8);
+            ? '霧の壁が奥を隠してる。風の魔法の形を、最初の部屋の風車で見てこよう。'
+            : '霧の壁が奥を隠してる。中央の魔法陣に紋章を描いて、風の魔法を覚えよう。', 4.8);
       else
-        say('チルル', '霧の壁だね。霧を向いて「風」ボタンを使えば払えそう！', 4.4);
+        say('チルル', '霧の壁だね。壁の方を向いて「風」ボタンを使えば払えそう！', 4.4);
       break;
     case 'brazier3':
       if (brazier3.lit)
-        say('チルル', '火鉢の火が燃えてる。そばで遠くの燭台を向いて「風」を使えば、火を運べそうだよ。', 5);
+        say('チルル', '火鉢の火が燃えてる。火鉢のそばで、遠くの燭台の方を向いて「風」ボタンを使えば、火を運べそうだよ。', 5);
       else if (!state.hasFire)
         say('チルル', '火鉢だね。火種があれば……。', 3.8);
       else
@@ -10833,9 +10836,9 @@ function investigate(){
       break;
     case 'lightBox':
       if (state.switchPressed)
-        say('チルル', '木箱がスイッチに乗ってるね。羽の飾りが可愛い。', 4);
+        say('チルル', '木箱がスイッチに乗ってるね。羽の飾りがかわいい。', 4);
       else
-        say('チルル', '羽みたいに軽い木箱だ。風で押して、北西の床のスイッチに乗せよう。箱を向いて「風」だよ。', 5.2);
+        say('チルル', '羽みたいに軽い木箱だ。風で押して、北西の床のスイッチに乗せよう。木箱の方を向いて「風」ボタンだよ。', 5.2);
       break;
     case 'switch3':
       if (state.switchPressed)
@@ -10847,7 +10850,7 @@ function investigate(){
       if (state.door3Open >= 1) say('チルル', '開いてる！　この先は松明の間だね。進もう。');
       else {
         tone(120, 0.25, 'triangle', 0.12);
-        say('チルル', 'びくともしない。扉の上の風の紋が、霧・燭台・スイッチの三つの仕掛けとつながってるみたい。', 5.2);
+        say('チルル', 'びくともしない。扉の上の風の紋章が、霧・燭台・スイッチの三つの仕掛けとつながってるみたい。', 5.2);
       }
       break;
     case 'torch4':
@@ -10860,18 +10863,18 @@ function investigate(){
       else if (state.springCalm)
         say('チルル', '松明は消えて、芯が濡れてるね。', 4.2);
       else
-        say('チルル', '大きな松明だね。天井から水が滴って、芯が濡れてる。', 4.4);
+        say('チルル', '大きな松明だね。天井から水が滴って、芯が濡れてるね。', 4.4);
       break;
     case 'door4':
       if (state.door4Open >= 1) say('チルル', '開いてる！　この先は湯気の泉だね。進もう。');
       else {
         tone(120, 0.25, 'triangle', 0.12);
-        say('チルル', 'びくともしない。扉の上の炎の紋が、中央の松明とつながってるみたい。', 5.4);
+        say('チルル', 'びくともしない。扉の上の炎の紋章が、中央の松明とつながってるみたい。', 5.4);
       }
       break;
     case 'stone4':
       if (state.stoneMoved)
-        say('チルル', '巨石は東の壁際に収まってる。東の扉が開いて、ゴーレム力持ちだね。', 4.4);
+        say('チルル', '巨石は東の壁際に収まってる。東の扉が開いたね。ゴーレムは力持ちだね。', 4.4);
       else if (state.golemSummoned)
         /* with the golem out, examining the stone sets him to
            pushing it — and only the fully grown golem succeeds */
@@ -10879,8 +10882,8 @@ function investigate(){
       else {
         tone(120, 0.3, 'triangle', 0.12);
         say('チルル', state.hasEarth
-          ? '大きな巨石が東の扉の前に鎮座してる。ゴーレムなら動かせそう……。'
-          : '大きな巨石が東の扉の前に鎮座してる。びくともしなさそう。', 4.6);
+          ? '巨石が東の扉の前に鎮座してる。ゴーレムなら動かせそう……。'
+          : '巨石が東の扉の前に鎮座してる。びくともしなさそう。', 4.6);
       }
       break;
     case 'door4East':
@@ -10888,7 +10891,7 @@ function investigate(){
         say('チルル', '東の扉だね。この先は星空の間につながってるみたい。', 4.4);
       else {
         tone(120, 0.25, 'triangle', 0.12);
-        say('チルル', '大きな巨石が東の扉を塞いでる。びくともしない……。', 4.6);
+        say('チルル', '巨石が東の扉を塞いでる。びくともしない……。', 4.6);
       }
       break;
     case 'chest4':
@@ -10900,7 +10903,7 @@ function investigate(){
           ? '大きな風車だね。風を当てると、羽根が勢いよく回るよ。'
           : '大きな風車が回ってる。下の宝箱、開けてみよう。', 4.4);
       else
-        say('チルル', '西側に大きな風車だね。羽根は止まってる。風を当てたら回りそう。', 4.8);
+        say('チルル', '西側に大きな風車があるね。羽根は止まってる。風を当てたら回りそう。', 4.8);
       break;
     case 'chestSun':
       openChestSun();
@@ -10940,7 +10943,7 @@ function investigate(){
       if (state.door5Open >= 1) say('チルル', '開いてる！　この先は盛土の間だね。進もう。');
       else {
         tone(120, 0.25, 'triangle', 0.12);
-        say('チルル', 'びくともしない。扉の上の水の紋が、静かに光ってる。', 4.8);
+        say('チルル', 'びくともしない。扉の上の水の紋章が、静かに光ってるね。', 4.8);
       }
       break;
     case 'mound6':
@@ -10963,7 +10966,7 @@ function investigate(){
       examineCrystal();
       break;
     case 'pedestal7':
-      say('チルル', '台座の上は空っぽだね。何か置かれてたみたい。奥の像が気になるね。', 4.8);
+      say('チルル', '台座の上には何もないね。何か置かれていたみたい。奥の像が気になるね。', 4.8);
       break;
     case 'statue7':
       examineStatue7();
@@ -10973,8 +10976,8 @@ function investigate(){
       else {
         tone(120, 0.25, 'triangle', 0.12);
         say('チルル', state.crystalAppeared
-          ? 'びくともしない。扉の上の星の紋が、真ん中の水晶とつながってるみたい。'
-          : 'びくともしない。扉の上の星の紋が、奥の像とつながってるみたい。', 5.2);
+          ? 'びくともしない。扉の上の星の紋章が、中央の水晶とつながってるみたい。'
+          : 'びくともしない。扉の上の星の紋章が、奥の像とつながってるみたい。', 5.2);
       }
       break;
     case 'tablet8':
@@ -10983,7 +10986,7 @@ function investigate(){
       break;
     case 'anomalyCandle':
       anomalyFound('candle', candleEast8.x, 1.9, candleEast8.z,
-        'あれ、東の燭台は真ん中の炎だけ青い！　両脇は橙なのに。');
+        'あれ、東の燭台は真ん中の炎だけ青い！　両脇の炎は橙色なのに。');
       break;
     case 'candleWest8':
       tone(580, 0.25, 'sine', 0.08);
@@ -10991,7 +10994,7 @@ function investigate(){
       break;
     case 'anomalyStatue':
       anomalyFound('statue', 3.6, 1.5, L8z(-1.8),
-        '東の像の宝玉、小さくて色も鈍いね。西の像のは大きくて澄んでるのに。');
+        '東の像の宝玉は、小さくて色も鈍いね。西の像の宝玉は大きくて澄んでるのに。');
       break;
     case 'statueWest8':
       tone(580, 0.25, 'sine', 0.08);
@@ -10999,7 +11002,7 @@ function investigate(){
       break;
     case 'anomalyVase':
       anomalyFound('vase', 3.6, 1.6, L8z(2.6),
-        '東の花は薄桃色だね。西は真っ赤なのに。');
+        '東の花は薄桃色だね。西の花は真っ赤なのに。');
       break;
     case 'vaseWest8':
       tone(580, 0.25, 'sine', 0.08);
@@ -11007,7 +11010,7 @@ function investigate(){
       break;
     case 'anomalyPainting':
       anomalyFound('painting', -6.55, 2.65, L8z(-0.4),
-        '西の絵の三日月、向きが逆だね。東の絵と見比べると分かるよ。');
+        '西の絵画の三日月の向きが、東の絵画と逆だね。');
       break;
     case 'paintingEast8':
       tone(580, 0.25, 'sine', 0.08);
@@ -11015,7 +11018,7 @@ function investigate(){
       break;
     case 'anomalyBanner':
       anomalyFound('banner', -3.35, 2.6, L8z(5.6),
-        '西の旗、小さな星が一つ足りないね。東の旗には三つあるのに。');
+        '西の旗は、小さな星が一つ足りないね。東の旗には三つあるのに。');
       break;
     case 'bannerEast8':
       tone(580, 0.25, 'sine', 0.08);
@@ -11023,7 +11026,7 @@ function investigate(){
       break;
     case 'anomalyBarrel':
       anomalyFound('barrel', -6.15, 0.9, L8z(-5.3),
-        '西の樽、鉄の帯が三本あるね。東の樽は二本なのに。');
+        '西の樽には鉄の帯が三本あるね。東の樽には二本しかないのに。');
       break;
     case 'barrelEast8':
       tone(580, 0.25, 'sine', 0.08);
@@ -11031,7 +11034,7 @@ function investigate(){
       break;
     case 'anomalyLantern':
       anomalyFound('lantern', 3.4, 3.0, L8z(-2.6),
-        '東奥のランタン、ほかの三つより少し低く吊られてるね。');
+        '東側奥のランタンは、ほかの三つより少し低く吊られてるね。');
       break;
     case 'lantern8':
       tone(580, 0.25, 'sine', 0.08);
@@ -11047,7 +11050,7 @@ function investigate(){
       break;
     case 'grandMirrorWest':
       tone(1320, 0.5, 'sine', 0.09);
-      say('チルル', '鏡の中にだけ文字が浮かんでる……「月光を紋章へ」。鏡で月光を反射して、扉の上の紋章に当てるんだね！', 5.8);
+      say('チルル', '鏡の中にだけ文字が浮かんでいる……「月光を紋章へ」。鏡で月光を反射して、扉の上の紋章に当てるんだね！', 5.8);
       break;
     case 'grandMirrorEast':
       tone(880, 0.35, 'sine', 0.07);
@@ -11062,25 +11065,25 @@ function investigate(){
       else if (state.hasMirror)
         say('チルル', '月明かりの輪だね。ここで「鏡」ボタンを使えば、光を紋章へ反射できそう！', 5);
       else
-        say('チルル', '窓から月明かりが差して、輪になってる。何かで反射できたら……宝箱の中身が鍵かも。', 5.2);
+        say('チルル', '窓から月明かりが差して、輪になっている。何かで反射できれば……宝箱の中身が鍵かもしれないね。', 5.2);
       break;
     case 'door8':
       if (state.door8Open >= 1) say('チルル', '開いてる！　この先は複合の祭壇だね。進もう。');
       else {
         tone(120, 0.25, 'triangle', 0.12);
-        say('チルル', 'びくともしない。扉の上の紋章に、月光を当てれば開くのかな。大きな鏡の文字を思い出して。', 5.4);
+        say('チルル', 'びくともしない。扉の上の紋章に、月光を当てれば開くのかな。大きな鏡の文字を思い出そう。', 5.4);
       }
       break;
     case 'tablet9':
       tone(660, 0.3, 'sine', 0.1);
-      say('石板', '「氷は炎に溶け、火は風に運ばれ、光は鏡に導かれる」……今までの魔法全部だね。順番にやろう。', 5.6);
+      say('石板', '「氷は炎に溶け、炎は風に運ばれ、光は鏡に導かれる」……今までに覚えた魔法を全部使うんだね。順番に進めよう。', 5.6);
       break;
     case 'ice9':
-      say('チルル', '氷の壁が奥を塞いでる。炎の魔法で溶かそう！', 4.4);
+      say('チルル', '氷の壁が奥を塞いでいる。炎の魔法で溶かそう！', 4.4);
       break;
     case 'brazier9':
       if (brazier9.lit)
-        say('チルル', '火鉢の火が燃えてる。そばで遠くの燭台を向いて「風」だよ。', 4.6);
+        say('チルル', '火鉢の火が燃えてる。火鉢のそばで、遠くの燭台の方を向いて「風」ボタンだよ。', 4.6);
       else
         say('チルル', '火鉢だね。炎の魔法で火をつけよう。', 4);
       break;
@@ -11103,7 +11106,7 @@ function investigate(){
       break;
     case 'altarGem':
       if (state.stage9 >= 3)
-        say('チルル', '祭壇の宝石が、月明かりを受けて輝いてるね。奥の壁の月のタイルも、うっすら光ってる。', 4.8);
+        say('チルル', '祭壇の宝石が、月明かりを受けて輝いてるね。奥の壁の月のタイルも、うっすら光ってるね。', 4.8);
       else
         say('チルル', '祭壇の宝石だね。月光を鏡で反射して当てれば、目覚めそう。', 4.8);
       break;
@@ -11521,7 +11524,7 @@ function startGame(msg){
    begins. */
 var OPENING_LINES = [
   '魔法を扱うには技術と応用、知恵と勇気が必要です。',
-  '見事魔法を習得し、試験をクリアするのです。'
+  '見事に魔法を習得し、試験をクリアするのです。'
 ];
 var openingStep = 0;
 function showOpeningLine(){
@@ -11534,7 +11537,7 @@ function showOpeningLine(){
 }
 function finishOpening(){
   if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
-  startGame('ここは魔法学校の不思議な空間……課題の魔法を覚えるため、まずは部屋を調べてみよう。');
+  startGame('ここは魔法学院の不思議な空間……課題の魔法を習得するため、まずは部屋を調べてみよう。');
 }
 function advanceOpening(){
   if (document.getElementById('openingOverlay').classList.contains('hidden')) return;
@@ -11860,7 +11863,7 @@ function update(dt, t){
   if (!state.enteredRoom2 && chiruru.position.z < L2z(R2.z) - 0.4){
     state.enteredRoom2 = true;
     say('チルル', state.seenFireBook
-      ? 'わあ、大きな書庫……暗いね。本で見た魔法陣が、中央にあるはずだよ。調べてみよう。'
+      ? 'わあ、大きな書庫……暗いね。本で見た魔法陣が、部屋の中央にあるはずだよ。調べてみよう。'
       : 'わあ、大きな書庫……暗いね。', 5.6);
     tone(659, 0.5, 'sine', 0.1); tone(880, 0.6, 'sine', 0.09, 0.16);
   }
@@ -11871,7 +11874,7 @@ function update(dt, t){
   }
   if (!state.enteredRoom4 && chiruru.position.z < L4z(R4.z) - 0.4){
     state.enteredRoom4 = true;
-    say('チルル', '中央に大きな松明だね。天井には水が張られていて、ぽたぽた滴ってる……。西側には大きな風車、東の扉の前には大きな巨石もあるね。', 6.2);
+    say('チルル', '中央に大きな松明だね。天井に水が張られていて、ぽたぽた滴ってる……。西側には大きな風車、東の扉の前には巨石もあるね。', 6.2);
     tone(740, 0.5, 'sine', 0.1); tone(1108, 0.6, 'sine', 0.09, 0.16);
   }
   if (!state.enteredRoom5 && chiruru.position.z < L5z(R5.z) - 0.4){
@@ -11881,12 +11884,12 @@ function update(dt, t){
   }
   if (!state.enteredRoom6 && chiruru.position.z < L6z(R6.z) - 0.4){
     state.enteredRoom6 = true;
-    say('チルル', '綺麗な盛土だね……。', 5);
+    say('チルル', 'きれいな盛土だね……。', 5);
     tone(587, 0.5, 'sine', 0.1); tone(880, 0.6, 'sine', 0.09, 0.16);
   }
   if (!state.enteredRoom7 && chiruru.position.z < L7z(R7.z) - 0.4){
     state.enteredRoom7 = true;
-    say('チルル', 'わあ……部屋全体が星空みたい。真ん中の台座は空っぽで、奥に大きな像があるね。', 5.8);
+    say('チルル', 'わあ……部屋全体が星空みたい。中央の台座には何もなくて、奥に大きな像があるね。', 5.8);
     tone(880, 0.5, 'sine', 0.09); tone(1175, 0.6, 'sine', 0.08, 0.16);
     tone(1568, 0.65, 'sine', 0.07, 0.32);
   }
@@ -11897,13 +11900,13 @@ function update(dt, t){
   }
   if (!state.enteredRoom9 && chiruru.position.z < L9z(R9.z) - 0.4){
     state.enteredRoom9 = true;
-    say('チルル', '複合の祭壇……今までの魔法全部が要りそうだね。石板を確認しよう。', 5.4);
+    say('チルル', '複合の祭壇……今までに覚えた魔法が全部必要になりそうだね。石板を確認しよう。', 5.4);
     tone(659, 0.5, 'sine', 0.1); tone(988, 0.65, 'sine', 0.09, 0.16);
   }
   if (!state.enteredCliff && state.moonExitOpen >= 1 &&
       chiruru.position.z < L9z(-R9.z) - 0.9){
     state.enteredCliff = true;
-    say('チルル', 'わあ、外だ……！　青空に清々しい風、気持ちいいね。行き止まりの崖っぷちだね。手前に大きな岩が道を塞いでる。', 5.8);
+    say('チルル', 'わあ、外だ……！　青空が広がって、風が清々しいね。ここは行き止まりの崖っぷち。手前では大きな岩が道を塞いでいるね。', 5.8);
     tone(880, 0.5, 'sine', 0.09); tone(1175, 0.6, 'sine', 0.08, 0.16);
     updateObjective();
   }
@@ -12257,7 +12260,7 @@ function update(dt, t){
         L9z(-R9.z) + 0.3, 0xcfe0ff, 6);
     if (mek >= 1){
       state.moonExitOpening = false;
-      say('チルル', '月のタイルが開いて、出口になったよ！　まぶしい昼の光が差してる。', 5.2);
+      say('チルル', '月のタイルが開いて、出口になったよ！　まぶしい昼の光が差してるね。', 5.2);
       updateObjective();
     }
   }
@@ -13317,7 +13320,7 @@ function frame(){
     if (composer) composer.render(); else renderer.render(scene, camera);
   } catch (err) {
     errBox.style.display = 'block';
-    errBox.textContent = 'エラー: ' + err.message;
+    errBox.textContent = 'エラー：' + err.message;
   }
 }
 if (isSoftwareGL){
